@@ -106,4 +106,40 @@ function addXP(a){st.xp+=a;while(st.xp>=st.lvl*100){st.xp-=st.lvl*100;st.lvl++}}
 function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h>0?h+'s ':'')+(m>0?m+'d ':'')+sc+'s'}
 function render(){
 let nm=st.name||tg?.initDataUnsafe?.user?.first_name||'Mijoz';
-document.getElementById('unm').innerText=nm;document.getElementById('avt').innerText=nm.charAt(0).toUpperCase();
+document.getElementById('unm').innerText=nm;document.getElementById('avt').innerText=nm.charAt(0).toUpperCase();document.getElementById('cns').innerText=st.coins.toLocaleString();
+['strawberry','blueberry','banana','mandarin'].forEach(k=>document.getElementById('i-'+k).innerText=st.inv[k]);
+document.getElementById('bid').innerText=st.bid.toLocaleString();
+document.getElementById('xpt').innerText=st.lvl+'-daraja • '+st.xp+'/'+(st.lvl*100)+' XP';
+document.getElementById('xpf').style.width=Math.min(100,(st.xp/(st.lvl*100))*100)+'%';
+if(st.bot){document.getElementById('bd').innerText='✅ Faol! O‘zi ekib terib olmoqda';document.getElementById('bb').innerText='Ishlamoqda';document.getElementById('bb').disabled=true}
+const now=Date.now();let ch=false;
+if(st.bot){st.plots.forEach((p,i)=>{if(st.lvl>=LV[i]){if(p.c&&now>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;ch=true}if(!p.c&&st.coins>=50){st.coins-=50;p.c='strawberry';p.e=now+3600000;ch=true}}})}
+const pd=document.getElementById('plots');pd.innerHTML='';
+st.plots.forEach((p,i)=>{
+let rl=LV[i];if(st.lvl<rl){pd.innerHTML+='<div class="pl lk"><div class="pi">🔒</div><div class="ps">'+rl+'-darajada ochiladi</div></div>';return}
+let ic='🟫',tx='Ekish (+)',rd=false;
+if(p.c){let lf=Math.ceil((p.e-now)/1000);if(lf<=0){ic=FR[p.c].i;tx='✨ Terib olish!';rd=true}else{ic='🌱';tx='⏳ '+fmt(lf)}}
+pd.innerHTML+='<div class="pl" onclick="clkP('+i+')"><div class="pi">'+ic+'</div><div class="ps" style="'+(rd?'color:#f1c40f':'')+'">'+tx+'</div></div>';
+});
+const ov=document.getElementById('oven');
+if(st.oven){let lf=Math.ceil((st.oven.e-now)/1000);ov.innerHTML=lf<=0?'<div class="cd" style="border-color:#f1c40f"><div><h4>🍫 Tayyor!</h4><p style="font-size:12px;color:#f1c40f">+'+st.oven.r.toLocaleString()+' ⭐</p></div><button class="bt btg" onclick="claimO()">Sotish</button></div>':'<div class="cd"><div><h4>⏳ Tayyorlanmoqda...</h4><p style="font-size:12px;color:#a3e635">'+fmt(lf)+'</p></div><button class="bt" disabled>Kuting</button></div>'}else ov.innerHTML='';
+if(ch)localStorage.setItem('lumi_v6',JSON.stringify(st));
+}
+function clkP(i){if(st.lvl<LV[i])return;let p=st.plots[i];if(!p.c){sel=i;const od=document.getElementById('sopt');od.innerHTML='';Object.keys(FR).forEach(k=>{let f=FR[k],lk=st.lvl<f.l;od.innerHTML+='<div class="sb '+(lk?'dis':'')+'" onclick="plant(\''+k+'\')"><div style="font-size:28px">'+f.i+'</div><b>'+f.n+'</b><div style="font-size:10px;color:#f1c40f;margin-top:3px">'+(lk?f.l+'-darajada':f.c+' ⭐ • '+(f.t/3600)+' soat')+'</div></div>'});openM('seedM')}else if(Date.now()>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;save()}}
+function plant(k){let f=FR[k];if(st.lvl<f.l)return alert(f.l+'-daraja kerak!');if(st.coins<f.c)return alert('Tanga yetarli emas!');st.coins-=f.c;st.plots[sel]={c:k,e:Date.now()+f.t*1000};closeM('seedM');save()}
+function buyBot(){if(st.bot)return;if(st.coins<170000)return alert('170 000 ⭐ kerak!');st.coins-=170000;st.bot=true;save()}
+function fastChoco(){if(st.inv.strawberry<3)return alert('3 ta 🍓 kerak!');st.inv.strawberry-=3;st.coins+=350;addXP(20);save()}
+function cook(tp,sc,rw){if(st.oven)return alert('Pech band!');if(tp==='mg'){if(st.inv.mandarin<2||st.inv.blueberry<2)return alert('2 ta 🍊 va 2 ta 🫐 kerak!');st.inv.mandarin-=2;st.inv.blueberry-=2}else{if(st.inv.banana<2||st.inv.mandarin<2)return alert('2 ta 🍌 va 2 ta 🍊 kerak!');st.inv.banana-=2;st.inv.mandarin-=2}st.oven={e:Date.now()+sc*1000,r:rw};save()}
+function claimO(){if(!st.oven||Date.now()<st.oven.e)return;st.coins+=st.oven.r;addXP(60);st.oven=null;save()}
+function addBid(){let nb=st.bid+5000;if(st.coins<nb)return alert('Tanga yetarli emas!');st.coins-=nb;st.bid=nb;alert('Stavka qabul qilindi!');save()}
+function tab(t,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));document.getElementById('t-'+t).classList.add('act');el.classList.add('act')}
+function openM(id){document.getElementById(id).classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+function copyC(){navigator.clipboard.writeText('5614684607552450');alert('Karta raqami nusxalandi!')}
+function sendR(){const u='https://t.me window.open(u,'_blank')}
+if(!st.name)openM('nameM');
+setInterval(render,1000);render();
+</script>
+</body>
+</html>
+
