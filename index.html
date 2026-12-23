@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lumi Chocoberry</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#1e3528;color:#fff;min-height:100vh;padding-bottom:80px}
+.header{background:#13241b;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2e4e3b}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e67e22;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;border:2px solid #f1c40f}
+.badge{background:#27ae60;font-size:10px;padding:2px 6px;border-radius:6px}
+.xp-bar{width:130px;height:14px;background:#101f17;border-radius:8px;margin-top:4px;overflow:hidden;position:relative;border:1px solid #3c634c}
+.xp-fill{height:100%;background:#2ecc71;width:10%;transition:.3s}
+.xp-text{position:absolute;width:100%;text-align:center;font-size:9px;top:1px;font-weight:bold}
+.coins-box{background:#101f17;border:1.5px solid #f1c40f;border-radius:20px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:bold}
+.plus-btn{background:#27ae60;color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
+.inventory{display:flex;justify-content:space-around;background:#16291f;padding:10px;margin:12px 16px;border-radius:14px;border:1px solid #2e4e3b}
+.inv-item{text-align:center;font-size:13px}
+.inv-item span{display:block;font-size:18px;font-weight:bold;color:#f1c40f}
+.section{display:none;padding:0 16px}
+.section.active{display:block}
+.title{text-align:center;background:#d4b475;color:#2c1e0f;font-weight:bold;padding:8px;border-radius:12px;margin-bottom:14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.plot{background:#264232;border:2px solid #3c634c;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.plot-icon{font-size:46px;margin:8px 0}
+.plot-status{background:#13241b;padding:5px 8px;border-radius:10px;font-size:12px;font-weight:bold;color:#a3e635}
+.card{background:#264232;border:1.5px solid #3c634c;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:#27ae60;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-gold{background:#f39c12;color:#1a1a1a}
+.auction-card{background:#3d1c2e;border:2px solid #f1c40f;border-radius:16px;padding:16px;text-align:center}
+.auction-img{font-size:60px;margin:6px 0}
+.auction-price{font-size:18px;color:#f1c40f;font-weight:bold;margin:8px 0}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:#101f17;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:2px solid #2e4e3b}
+.nav-btn{background:none;border:none;color:#8fa899;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav-btn.active{color:#f1c40f;font-weight:bold}
+.nav-btn span{font-size:22px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal.open{display:flex}
+.modal-box{background:#1e3528;border:2px solid #f1c40f;border-radius:18px;padding:20px;width:100%;max-width:350px;text-align:center}
+.card-num{background:#101f17;padding:10px;border-radius:10px;font-family:monospace;font-size:16px;margin:10px 0;border:1px dashed #f1c40f;color:#f1c40f}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="profile"><div class="avatar">L</div><div><h3 id="username" style="font-size:15px">Mijoz <span class="badge">FERMA</span></h3><div class="xp-bar"><div class="xp-fill" id="xp-fill"></div><div class="xp-text" id="xp-text">1-daraja • 0 XP</div></div></div></div><div class="coins-box"><span>⭐ <span id="coins">500</span></span><button class="plus-btn" onclick="openModal()">+</button></div>
+</div>
+<div class="inventory">
+<div class="inv-item">🍓 Qulupnay<span id="strawberries">0</span></div>
+<div class="inv-item">🍫 Shokolad<span id="chocolates">0</span></div>
+<div class="inv-item">🏆 Yutuqlar<span id="prizes">0</span></div>
+</div>
+<div id="tab-farm" class="section active"><div class="title">🌱 Qulupnay issiqxonasi (Ekish uchun bosing)</div><div class="grid" id="plots"></div></div>
+<div id="tab-factory" class="section">
+<div class="title">🍫 Shokolad tayyorlash va sotish</div>
+<div class="card"><div><h4>🍓 + 🍫 Qulupnayli shokolad</h4><p style="font-size:12px;color:#b2c9bc">Kerak: 3 ta qulupnay</p></div><button class="btn" onclick="makeChoco()">Taxlash</button></div>
+<div class="card"><div><h4>💰 Tayyor qutini sotish</h4><p style="font-size:12px;color:#b2c9bc">1 ta quti = +120 ⭐ & +15 XP</p></div><button class="btn btn-gold" onclick="sellChoco()">Sotish</button></div>
+</div>
+<div id="tab-auction" class="section">
+<div class="title">🔨 Noyob Qulupnaylar Auksioni</div>
+<div class="auction-card">
+<span style="background:#e74c3c;padding:3px 8px;border-radius:8px;font-size:11px">NOYOB LOT #01</span>
+<div class="auction-img">🍓👑</div>
+<h3>Qirollik Oltin Qulupnayi</h3>
+<p style="font-size:12px;color:#ddd;margin-top:4px">Yutib olgan mijozga 1 quti real qulupnayli shokolad BEPUL yetkaziladi!</p>
+<div class="auction-price">Hozirgi narx: <span id="bid-price">1000</span> ⭐</div>
+<button class="btn btn-gold" style="width:100%" onclick="placeBid()">+100 ⭐ Stavka qo‘yish</button>
+</div>
+</div>
+<div id="tab-gifts" class="section"><div class="title">🎁 Yutilgan bepul shokoladlar</div><div style="text-align:center;color:#8fa899;padding:20px">Hozircha yutuqlar yo‘q. Auksionda qatnashib noyob qulupnay yutib oling!</div></div>
+<div class="nav">
+<button class="nav-btn active" onclick="switchTab('farm',this)"><span>🌱</span>Issiqxona</button>
+<button class="nav-btn" onclick="switchTab('factory',this)"><span>🍫</span>Ustaxona</button>
+<button class="nav-btn" onclick="switchTab('auction',this)"><span>🔨</span>Auksion</button>
+<button class="nav-btn" onclick="switchTab('gifts',this)"><span>🎁</span>Sovg‘alar</button>
+</div>
+<div class="modal" id="coinModal">
+<div class="modal-box">
+<h3>⭐ Tanga sotib olish</h3>
+<p style="font-size:13px;color:#b2c9bc;margin-top:6px">1 000 tanga = 10 000 so‘m<br>5 000 tanga = 45 000 so‘m</p>
+<div class="card-num" id="cardNumber">8600 0000 0000 0000</div>
+<button class="btn" style="width:100%;margin-bottom:8px" onclick="copyCard()">📋 Karta raqamini nusxalash</button>
+<p style="font-size:11px;color:#ccc;margin-bottom:10px">To‘lov qilgach, chekni botga yuboring — tangalar hisobingizga tushadi.</p>
+<button class="btn btn-gold" style="width:100%" onclick="closeModal()">Yopish</button>
+</div>
+</div>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.expand();if(tg.initDataUnsafe?.user)document.getElementById('username').innerHTML=tg.initDataUnsafe.user.first_name+' <span class="badge">FERMA</span>'}
+let state=JSON.parse(localStorage.getItem('lumi_save'))||{coins:500,xp:0,level:1,strawberries:0,chocolates:0,prizes:0,bid:1000,plots:[{status:'empty',end:0},{status:'empty',end:0},{status:'empty',end:0},{status:'empty',end:0}]};
+function save(){localStorage.setItem('lumi_save',JSON.stringify(state));render()}
+function render(){
+document.getElementById('coins').innerText=state.coins;document.getElementById('strawberries').innerText=state.strawberries;document.getElementById('chocolates').innerText=state.chocolates;document.getElementById('prizes').innerText=state.prizes;document.getElementById('bid-price').innerText=state.bid;document.getElementById('xp-text').innerText=`${state.level}-daraja • ${state.xp} XP`;document.getElementById('xp-fill').style.width=(state.xp%100)+'%';
+const plotsDiv=document.getElementById('plots');plotsDiv.innerHTML='';const now=Date.now();
+state.plots.forEach((p,i)=>{
+let icon='🟫',text='Ekish (20 ⭐)';
+if(p.status==='growing'){let left=Math.ceil((p.end-now)/1000);if(left<=0)p.status='ready';else{icon='🌱';text=`⏳ ${left} soniya`}}
+if(p.status==='ready'){icon='🍓';text='Terib olish!'}
+plotsDiv.innerHTML+=`<div class="plot" onclick="clickPlot(${i})"><div class="plot-icon">${icon}</div><div class="plot-status">${text}</div></div>`
+})
+}
+function clickPlot(i){let p=state.plots[i];if(p.status==='empty'){if(state.coins<20)return alert('Tangangiz yetarli emas!');state.coins-=20;p.status='growing';p.end=Date.now()+15000}else if(p.status==='ready'){p.status='empty';state.strawberries+=2;state.xp+=5;if(state.xp>=state.level*100)state.level++}save()}
+function makeChoco(){if(state.strawberries<3)return alert('Kamida 3 ta qulupnay kerak!');state.strawberries-=3;state.chocolates+=1;save()}
+function sellChoco(){if(state.chocolates<1)return alert('Sotish uchun tayyor shokolad qutisi yo‘q!');state.chocolates-=1;state.coins+=120;state.xp+=15;if(state.xp>=state.level*100)state.level++;save()}
+function placeBid(){let nextBid=state.bid+100;if(state.coins<nextBid)return alert('Auksion uchun tangangiz yetarli emas!');state.coins-=nextBid;state.bid=nextBid;alert('Stavkangiz qabul qilindi! Hozircha siz yetakchisiz.');save()}
+function switchTab(tab,el){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');el.classList.add('active')}
+function openModal(){document.getElementById('coinModal').classList.add('open')}
+function closeModal(){document.getElementById('coinModal').classList.remove('open')}
+function copyCard(){navigator.clipboard.writeText(document.getElementById('cardNumber').innerText);alert('Karta raqami nusxalandi!')}
+setInterval(render,1000);render()
+</script>
+</body>
+</html>
