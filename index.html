@@ -1,143 +1,109 @@
-auction-card{background:linear-gradient(135deg,#471f35,#26111d);border:2px solid #f1c40f;border-radius:16px;padding:16px;text-align:center}
-.nav{position:fixed;bottom:0;left:0;width:100%;background:#0e1c14;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:2px solid #2e4e3b;z-index:50}
-.nav-btn{background:none;border:none;color:#8fa899;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nav-btn.active{color:#f1c40f;font-weight:bold}
-.nav-btn span{font-size:21px}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px;z-index:99}
-.modal.open{display:flex}
-.modal-box{background:#1e3528;border:2px solid #f1c40f;border-radius:18px;padding:18px;width:100%;max-width:360px;text-align:center}
-.pkg{background:#13241b;border:1px solid #3c634c;border-radius:10px;padding:8px;margin:5px 0;font-size:13px;display:flex;justify-content:space-between}
-.card-num{background:#101f17;padding:10px;border-radius:10px;font-family:monospace;font-size:16px;margin:10px 0 4px;border:1px dashed #f1c40f;color:#f1c40f}
-.float-txt{position:fixed;color:#f1c40f;font-weight:bold;font-size:16px;pointer-events:none;animation:flyUp 1s ease-out forwards;z-index:999;text-shadow:0 2px 4px #000}
-@keyframes flyUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-45px)}}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="profile">
-    <div class="avatar">L</div>
-    <div>
-      <h3 id="username" style="font-size:14px">Mijoz <span class="badge">FERMA</span></h3>
-      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div><div class="xp-text" id="xp-text">1-daraja • 0 XP</div></div>
-    </div>
-  </div>
-  <div class="coins-box"><span>⭐ <span id="coins">1 000</span></span><button class="plus-btn" onclick="openModal('coinModal')">+</button></div>
-</div>
-
-<div class="inventory">
-  <div class="inv-item">🍓 Qulupnay<span id="inv-strawberry">0</span></div>
-  <div class="inv-item">🫐 Golubika<span id="inv-blueberry">0</span></div>
-  <div class="inv-item">🍌 Banan<span id="inv-banana">0</span></div>
-  <div class="inv-item">🍊 Mandarin<span id="inv-mandarin">0</span></div>
-</div>
-
-<div id="tab-farm" class="section active">
-  <div class="bot-banner">
-    <div>
-      <h4 style="font-size:13px;color:#5dade2">🤖 Avto-Bot Fermer</h4>
-      <p id="bot-desc" style="font-size:11px;color:#b2c9bc">O‘zi ekadi va pishganda terib oladi</p>
-    </div>
-    <button id="bot-btn" class="btn btn-blue" onclick="buyBot()">170 000 ⭐</button>
-  </div>
-  <div class="title">🌱 Issiqxona (6 ta yer maydoni)</div>
-  <div class="grid" id="plots"></div>
-</div>
-
-<div id="tab-factory" class="section">
-  <div class="title">🍫 Shokolad tayyorlash va sotish</div>
-  <div id="oven-box"></div>
-  <div class="card">
-    <div><h4>🍓 Qulupnayli shokolad</h4><p style="font-size:11px;color:#b2c9bc">3 ta 🍓 • Darhol tayyor • <b>+350 ⭐</b></p></div>
-    <button class="btn btn-gold" onclick="instantChoco()">Tayyorlash</button>
-  </div>
-  <div class="card">
-    <div><h4>🍊🫐 Mandarin + Golubika</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍊 + 2 ta 🫐 • ⏳ 45 daqiqa • <b>+1 800 ⭐</b></p></div>
-    <button class="btn" onclick="startCook('mg', 2700, 1800)">Boshlash</button>
-  </div>
-  <div class="card">
-    <div><h4>🍌🍊 Banan + Mandarin</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍌 + 2 ta 🍊 • ⏳ 1 soat 30 daqiqa • <b>+2 900 ⭐</b></p></div>
-    <button class="btn" onclick="startCook('bm', 5400, 2900)">Boshlash</button>
-  </div>
-</div>
-
-<div id="tab-auction" class="section">
-  <div class="title">🔨 Noyob Qulupnaylar Auksioni</div>
-  <div class="auction-card">
-    <span style="background:#e74c3c;padding:3px 8px;border-radius:8px;font-size:11px">NOYOB LOT #01</span>
-    <div style="font-size:56px;margin:6px 0">🍓👑</div>
-    <h3>Qirollik Oltin Qulupnayi</h3>
-    <p style="font-size:12px;color:#ddd;margin-top:4px">Yutib olgan mijozga 1 quti real qulupnayli shokolad BEPUL yetkaziladi!</p><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lumi Chocoberry 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Lumi Chocoberry</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;user-select:none}
-body{background:radial-gradient(circle at top,#274936,#13241b);color:#fff;min-height:100vh;padding-bottom:85px}
-.header{background:rgba(16,31,23,.95);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #3c634c;position:sticky;top:0;z-index:50}
-.profile{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#d35400);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;border:2px solid #f1c40f;box-shadow:0 3px 10px rgba(241,196,15,.4)}
-.badge{background:linear-gradient(90deg,#27ae60,#2ecc71);font-size:10px;padding:2px 6px;border-radius:6px;color:#0b1f13;font-weight:bold}
-.xp-bar{width:130px;height:14px;background:#0d1a13;border-radius:8px;margin-top:4px;overflow:hidden;position:relative;border:1px solid #3c634c}
-.xp-fill{height:100%;background:linear-gradient(90deg,#2ecc71,#a3e635);width:10%;transition:.3s}
-.xp-text{position:absolute;width:100%;text-align:center;font-size:9px;top:1px;font-weight:bold;text-shadow:0 1px 2px #000}
-.coins-box{background:#0d1a13;border:1.5px solid #f1c40f;border-radius:20px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,.4)}
-.plus-btn{background:linear-gradient(180deg,#2ecc71,#27ae60);color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 2px 0 #1e8449}
-.inventory{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(22,41,31,.9);padding:8px;margin:10px 14px;border-radius:14px;border:1px solid #3c634c}
-.inv-item{text-align:center;font-size:11px;background:#13241b;padding:6px 2px;border-radius:10px}
-.inv-item span{display:block;font-size:15px;font-weight:bold;color:#f1c40f;margin-top:2px}
-.section{display:none;padding:0 14px}
-.section.active{display:block}
-.title{text-align:center;background:linear-gradient(180deg,#e5c585,#c4a15e);color:#2c1e0f;font-weight:bold;padding:8px;border-radius:12px;margin-bottom:12px;font-size:14px;box-shadow:0 4px 0 #8c6f36}
-.bot-banner{background:linear-gradient(135deg,#1f3a52,#162738);border:1.5px solid #3498db;border-radius:14px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.plot{background:linear-gradient(180deg,#2c4d3b,#1f382a);border:2px solid #48755c;border-radius:16px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 5px 0 #13241b}
-.plot.locked{background:#15241c;border-color:#2a4033;opacity:.75;box-shadow:none}
-.plot-icon{font-size:40px;margin:6px 0}
-.plot-status{background:#101f17;padding:5px 6px;border-radius:9px;font-size:11px;font-weight:bold;color:#a3e635}
-.card{background:linear-gradient(180deg,#284736,#1d3628);border:1.5px solid #3c634c;border-radius:15px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 #122119}
-.btn{background:linear-gradient(180deg,#2ecc71,#27ae60);color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer;box-shadow:0 3px 0 #1e8449}
-.btn-gold{background:linear-gradient(180deg,#f1c40f,#f39c12);color:#1a1a1a;box-shadow:0 3px 0 #b9770e}
-.btn-blue{background:linear-gradient(180deg,#3498db,#2980b9);color:#fff;box-shadow:0 3px 0 #1c5980}
-.seed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
-.seed-btn{background:#16291f;border:1.5px solid #3c634c;border-radius:12px;padding:10px;color:#fff;text-align:center;cursor:pointer}
-.seed-btn.disabled{opacity:.45}
-.<div style="font-size:18px;color:#f1c40f;font-weight:bold;margin:8px 0">Hozirgi narx: <span id="bid-price">50 000</span> ⭐</div>
-    <button class="btn btn-gold" style="width:100%" onclick="placeBid()">+5 000 ⭐ Stavka qo‘yish</button>
-  </div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#162b20;color:#fff;min-height:100vh;padding-bottom:80px}
+.hd{background:#0f1f17;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #3c634c}
+.pr{display:flex;align-items:center;gap:10px;cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:#e67e22;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;border:2px solid #f1c40f}
+.bg{background:#2ecc71;font-size:10px;padding:2px 6px;border-radius:6px;color:#0b1f13;font-weight:bold}
+.xb{width:130px;height:14px;background:#09140e;border-radius:8px;margin-top:4px;overflow:hidden;position:relative;border:1px solid #3c634c}
+.xf{height:100%;background:#2ecc71;width:10%;transition:.3s}
+.xt{position:absolute;width:100%;text-align:center;font-size:9px;top:1px;font-weight:bold}
+.cb{background:#09140e;border:1.5px solid #f1c40f;border-radius:20px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:bold}
+.pb{background:#27ae60;color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e382a;padding:8px;margin:10px 14px;border-radius:14px;border:1px solid #3c634c}
+.ii{text-align:center;font-size:11px;background:#11241a;padding:6px 2px;border-radius:10px}
+.ii span{display:block;font-size:15px;font-weight:bold;color:#f1c40f;margin-top:2px}
+.sec{display:none;padding:0 14px}
+.sec.act{display:block}
+.tt{text-align:center;background:#d4b475;color:#2c1e0f;font-weight:bold;padding:8px;border-radius:12px;margin-bottom:12px;font-size:14px}
+.bb{background:#1b364d;border:1.5px solid #3498db;border-radius:14px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pl{background:#244232;border:2px solid #48755c;border-radius:16px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #101f17}
+.pl.lk{background:#122119;border-color:#2a4033;opacity:.7;box-shadow:none}
+.pi{font-size:38px;margin:6px 0}
+.ps{background:#0f1f17;padding:5px;border-radius:9px;font-size:11px;font-weight:bold;color:#a3e635}
+.cd{background:#244232;border:1.5px solid #3c634c;border-radius:15px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.bt{background:#27ae60;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
+.btg{background:#f39c12;color:#1a1a1a}
+.btb{background:#2980b9;color:#fff}
+.au{background:#3d1c2e;border:2px solid #f1c40f;border-radius:16px;padding:16px;text-align:center}
+.nv{position:fixed;bottom:0;left:0;width:100%;background:#0c1912;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:2px solid #2e4e3b}
+.nb{background:none;border:none;color:#8fa899;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nb.act{color:#f1c40f;font-weight:bold}
+.nb span{font-size:20px}
+.md{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px;z-index:99}
+.md.open{display:flex}
+.mb{background:#1e3528;border:2px solid #f1c40f;border-radius:18px;padding:18px;width:100%;max-width:350px;text-align:center}
+.pk{background:#13241b;border:1px solid #3c634c;border-radius:10px;padding:8px;margin:5px 0;font-size:13px;display:flex;justify-content:space-between}
+.cn{background:#101f17;padding:10px;border-radius:10px;font-family:monospace;font-size:16px;margin:10px 0 4px;border:1px dashed #f1c40f;color:#f1c40f}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.sb{background:#13241b;border:1.5px solid #3c634c;border-radius:12px;padding:10px;color:#fff;text-align:center;cursor:pointer}
+.sb.dis{opacity:.45}
+.inp{width:100%;padding:10px;border-radius:10px;border:1.5px solid #f1c40f;background:#101f17;color:#fff;font-size:15px;margin:12px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="hd">
+<div class="pr" onclick="openM('nameM')"><div class="av" id="avt">L</div><div><h3 style="font-size:14px"><span id="unm">Mijoz</span> ✏️ <span class="bg">FERMA</span></h3><div class="xb"><div class="xf" id="xpf"></div><div class="xt" id="xpt">1-daraja • 0 XP</div></div></div></div>
+<div class="cb"><span>⭐ <span id="cns">1 000</span></span><button class="pb" onclick="openM('coinM')">+</button></div>
 </div>
-
-<div id="tab-gifts" class="section">
-  <div class="title">🎁 Yutilgan bepul shokoladlar</div>
-  <div style="text-align:center;color:#8fa899;padding:20px">Hozircha yutuqlar yo‘q. Auksionda qatnashib noyob qulupnay yutib oling!</div>
+<div class="inv">
+<div class="ii">🍓 Qulupnay<span id="i-strawberry">0</span></div>
+<div class="ii">🫐 Golubika<span id="i-blueberry">0</span></div>
+<div class="ii">🍌 Banan<span id="i-banana">0</span></div>
+<div class="ii">🍊 Mandarin<span id="i-mandarin">0</span></div>
 </div>
-
-<div class="nav">
-  <button class="nav-btn active" onclick="switchTab('farm',this)"><span>🌱</span>Issiqxona</button>
-  <button class="nav-btn" onclick="switchTab('factory',this)"><span>🍫</span>Ustaxona</button>
-  <button class="nav-btn" onclick="switchTab('auction',this)"><span>🔨</span>Auksion</button>
-  <button class="nav-btn" onclick="switchTab('gifts',this)"><span>🎁</span>Sovg‘alar</button>
+<div id="t-farm" class="sec act">
+<div class="bb"><div><h4 style="font-size:13px;color:#5dade2">🤖 Avto-Bot Fermer</h4><p id="bd" style="font-size:11px;color:#b2c9bc">O‘zi ekadi va pishganda terib oladi</p></div><button id="bb" class="bt btb" onclick="buyBot()">170 000 ⭐</button></div>
+<div class="tt">🌱 Issiqxona (6 ta yer maydoni)</div>
+<div class="gr" id="plots"></div>
 </div>
-
-<div class="modal" id="seedModal">
-  <div class="modal-box">
-    <h3>🌱 Qaysi mevani ekamiz?</h3>
-    <div class="seed-grid" id="seed-options"></div>
-    <button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="closeModal('seedModal')">Bekor qilish</button>
-  </div>
+<div id="t-fac" class="sec">
+<div class="tt">🍫 Shokolad tayyorlash va sotish</div>
+<div id="oven"></div>
+<div class="cd"><div><h4>🍓 Qulupnayli shokolad</h4><p style="font-size:11px;color:#b2c9bc">3 ta 🍓 • Darhol tayyor • <b>+350 ⭐</b></p></div><button class="bt btg" onclick="fastChoco()">Tayyorlash</button></div>
+<div class="cd"><div><h4>🍊🫐 Mandarin + Golubika</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍊 + 2 ta 🫐 • ⏳ 45 daqiqa • <b>+1 800 ⭐</b></p></div><button class="bt" onclick="cook('mg',2700,1800)">Boshlash</button></div>
+<div class="cd"><div><h4>🍌🍊 Banan + Mandarin</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍌 + 2 ta 🍊 • ⏳ 1:30 soat • <b>+2 900 ⭐</b></p></div><button class="bt" onclick="cook('bm',5400,2900)">Boshlash</button></div>
 </div>
-
-<div class="modal" id="coinModal">
-  <div class="modal-box">
-    <h3>⭐ Tanga sotib olish</h3>
-    <div style="margin-top:8px">
-      <div class="pkg"><span>⭐ 50 000 tanga</span><b>15 000 so‘m</b></div>
-      <div class="pkg"><span>⭐ 120 000 tanga</span><b>30 000 so‘m</b></div>
-      <div class="pkg"><span>⭐ 250 000 tanga</span><b>50 000 so‘m</b></div>
-    </div>
-    <div class="card-num">5614 6846 0755 2450</div>
-    <p style="font-size:12px;color:#f1c40f;margin-bottom:8px"><b>BOZOROVA MAHLIYO</b></p>
-    <button class="btn" style="width:100%;margin-bottom:8px" onclick="copyCard()">📋 Karta raqamini nusxalash</button>
+<div id="t-auc" class="sec">
+<div class="tt">🔨 Noyob Qulupnaylar Auksioni</div>
+<div class="au"><span style="background:#e74c3c;padding:3px 8px;border-radius:8px;font-size:11px">NOYOB LOT #01</span><div style="font-size:54px;margin:6px 0">🍓👑</div><h3>Qirollik Oltin Qulupnayi</h3><p style="font-size:12px;color:#ddd;margin-top:4px">Yutib olgan mijozga 1 quti real qulupnayli shokolad BEPUL yetkaziladi!</p><div style="font-size:18px;color:#f1c40f;font-weight:bold;margin:8px 0">Narx: <span id="bid">50 000</span> ⭐</div><button class="bt btg" style="width:100%" onclick="addBid()">+5 000 ⭐ Stavka qo‘yish</button></div>
+</div>
+<div id="t-gift" class="sec"><div class="tt">🎁 Yutilgan bepul shokoladlar</div><div style="text-align:center;color:#8fa899;padding:20px">Hozircha yutuqlar yo‘q. Auksionda qatnashib noyob qulupnay yutib oling!</div></div>
+<div class="nv">
+<button class="nb act" onclick="tab('farm',this)"><span>🌱</span>Issiqxona</button>
+<button class="nb" onclick="tab('fac',this)"><span>🍫</span>Ustaxona</button>
+<button class="nb" onclick="tab('auc',this)"><span>🔨</span>Auksion</button>
+<button class="nb" onclick="tab('gift',this)"><span>🎁</span>Sovg‘alar</button>
+</div>
+<div class="md" id="nameM"><div class="mb"><h3>👤 Ismingizni kiriting</h3><p style="font-size:12px;color:#b2c9bc;margin-top:4px">Auksion va reytingda shu ism ko‘rinadi</p><input class="inp" id="nInp" placeholder="Masalan: Jasur"><button class="bt btg" style="width:100%" onclick="saveName()">Saqlash</button></div></div>
+<div class="md" id="seedM"><div class="mb"><h3>🌱 Meva tanlang</h3><div class="sg" id="sopt"></div><button class="bt btg" style="width:100%;margin-top:12px" onclick="closeM('seedM')">Bekor qilish</button></div></div>
+<div class="md" id="coinM"><div class="mb">
+<h3>⭐ Tanga sotib olish</h3>
+<div style="margin-top:8px"><div class="pk"><span>⭐ 50 000 tanga</span><b>15 000 so‘m</b></div><div class="pk"><span>⭐ 120 000 tanga</span><b>30 000 so‘m</b></div><div class="pk"><span>⭐ 250 000 tanga</span><b>50 000 so‘m</b></div></div>
+<div class="cn">5614 6846 0755 2450</div>
+<p style="font-size:12px;color:#f1c40f;margin-bottom:8px"><b>BOZOROVA MAHLIYO</b></p>
+<button class="bt" style="width:100%;margin-bottom:8px" onclick="copyC()">📋 Karta raqamini nusxalash</button>
+<button class="bt btb" style="width:100%;margin-bottom:8px" onclick="sendR()">📤 Chekni @yashnarov ga yuborish</button>
+<button class="bt btg" style="width:100%" onclick="closeM('coinM')">Yopish</button>
+</div></div>
+<script>
+const tg=window.Telegram?.WebApp;if(tg)tg.expand();
+const LV=[1,1,5,10,20,30];
+const FR={strawberry:{n:'Qulupnay',i:'🍓',c:50,t:3600,l:1,x:15},blueberry:{n:'Golubika',i:'🫐',c:100,t:7200,l:1,x:30},banana:{n:'Banan',i:'🍌',c:180,t:10800,l:5,x:50},mandarin:{n:'Mandarin',i:'🍊',c:260,t:14400,l:15,x:80}};
+let st=JSON.parse(localStorage.getItem('lumi_v6'))||{name:'',coins:1000,xp:0,lvl:1,bot:false,bid:50000,inv:{strawberry:0,blueberry:0,banana:0,mandarin:0},plots:[{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0}],oven:null};
+let sel=0;
+function save(){localStorage.setItem('lumi_v6',JSON.stringify(st));render()}
+function saveName(){let v=document.getElementById('nInp').value.trim();if(!v)return alert('Ismingizni yozing!');st.name=v;closeM('nameM');save()}
+function addXP(a){st.xp+=a;while(st.xp>=st.lvl*100){st.xp-=st.lvl*100;st.lvl++}}
+function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h>0?h+'s ':'')+(m>0?m+'d ':'')+sc+'s'}
+function render(){
+let nm=st.name||tg?.initDataUnsafe?.user?.first_name||'Mijoz';
+document.getElementById('unm').innerText=nm;document.getElementById('avt').innerText=nm.charAt(0).toUpperCase();
