@@ -112,24 +112,27 @@ body{background:#12261b;color:#fff;min-height:100vh;padding-bottom:80px}
   <button class="nb" onclick="tab('shop',this)"><span>🛍</span>Katalog</button>
   <button class="nb" onclick="tab('gift',this)"><span>🎡</span>Sovg‘a</button>
 </div>
+
 <div class="md" id="nameM"><div class="mb"><h3>👑 Profil va Nik</h3><div id="av-opts" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0"></div><input class="inp" id="nInp" placeholder="Ism yoki nik yozing"><button class="bt btb" style="width:100%;margin-bottom:6px" onclick="randNick()">🎲 Chiroyli nik</button><button class="bt btg" style="width:100%" onclick="saveName()">✅ Saqlash</button></div></div>
 <div class="md" id="seedM"><div class="mb"><h3>🌱 Meva tanlang</h3><div id="sopt" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px"></div><button class="bt btg" style="width:100%;margin-top:12px" onclick="closeM('seedM')">Bekor qilish</button></div></div>
 <div class="md" id="dailyM"><div class="mb"><h3>📅 30 Kunlik Bonus</h3><p style="font-size:10px;color:#a3e635;margin:4px 0">Kuniga 100⭐ | 10-kun: 500⭐ | 20-kun: 1000⭐ | 30-kun: 2000⭐</p><div id="day-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0;font-size:10px"></div><button class="bt btg" style="width:100%;margin-bottom:6px" onclick="claimDaily()">🎁 Bonusni olish</button><button class="bt btr" style="width:100%" onclick="closeM('dailyM')">Yopish</button></div></div>
 <div class="md" id="refM"><div class="mb"><h3>👥 Do‘stlar (20 tagacha)</h3><div style="background:#0d1a13;padding:8px;border-radius:10px;margin:6px 0;font-size:12px">Sizning kodingiz: <b id="my-ref-code" style="color:#f1c40f">OK-1000</b><br>Do‘stlar: <b id="ref-cnt" style="color:#2ecc71">0 / 20</b></div><button class="bt btb" style="width:100%;margin-bottom:8px" onclick="shareBotLink()">📤 Bot ssilkasini yuborish</button><input class="inp" id="friendCodeInp" placeholder="Do‘st kodi (OK-XXXX)"><button class="bt btg" style="width:100%;margin-bottom:6px" onclick="verifyFriend()">✅ Tasdiqlash (+Bonus)</button><button class="bt btr" style="width:100%" onclick="closeM('refM')">Yopish</button></div></div>
 <div class="md" id="coinM"><div class="mb"><h3>⭐ Tanga sotib olish</h3><div style="font-size:11px;margin:5px 0;background:#11241a;padding:6px;border-radius:8px">50 000⭐=15k | 120 000⭐=30k | 250 000⭐=50k</div><div style="background:#0d1a13;padding:8px;border-radius:10px;font-family:monospace;font-size:15px;border:1px dashed #f1c40f;color:#f1c40f">5614 6846 0755 2450</div><p style="font-size:11px;color:#f1c40f;margin:4px 0 6px"><b>BOZOROVA MAHLIYO</b></p><div style="display:flex;gap:6px;margin-bottom:8px"><button class="bt" style="flex:1" onclick="copyC()">📋 Karta</button><button class="bt btb" style="flex:1" onclick="sendR()">📤 Chek (@yashnarov)</button></div><input class="inp" id="promoInp" placeholder="Admin kodi: LUMI-50000-XXXX"><button class="bt btg" style="width:100%;margin-bottom:6px" onclick="redeemCode()">✅ Kodni kiritish</button><button class="bt btr" style="width:100%" onclick="closeM('coinM')">Yopish</button></div></div>
 <div class="md" id="adminM"><div class="mb"><h3>👑 Admin Panel (Ayyub2027)</h3><input class="inp" id="admAmt" type="number" placeholder="Tanga soni (50000)"><button class="bt" style="width:100%;margin-bottom:6px" onclick="genCode()">🔑 Kod yaratish</button><div id="genOut" style="display:none;background:#0d1a13;padding:8px;border-radius:8px;color:#f1c40f;font-family:monospace;margin-bottom:6px"></div><input class="inp" id="admLot" placeholder="Yangi auksion nomi"><input class="inp" id="admBid" type="number" placeholder="Narxi (tanga)"><input class="inp" id="admHrs" type="number" placeholder="Soat (24)"><button class="bt btb" style="width:100%;margin-bottom:6px" onclick="updAuc()">🔨 Auksion yangilash</button><button class="bt btg" style="width:100%;margin-bottom:6px" onclick="selfCoins()">➕ O‘zimga +500 000 ⭐</button><button class="bt btr" style="width:100%" onclick="closeM('adminM')">Chiqish</button></div></div>
+
 <script>
 const LVLS=[1,1,5,10,20,30];
 const AVS=['🍓','🍫','👑','💎','🦊','🦁','🦄','🔥'];
 const NICKS=['👑 ChocoKing','🍓 BerryQueen','💎 DiamondFarmer','🍫 SweetBoss','🔥 LumiStar','🦊 GoldenFox'];
 const FR={strawberry:{n:'Qulupnay',i:'🍓',c:50,t:1800,l:1,x:15},blueberry:{n:'Golubika',i:'🫐',c:100,t:5400,l:1,x:30},banana:{n:'Banan',i:'🍌',c:180,t:9000,l:5,x:50},mandarin:{n:'Mandarin',i:'🍊',c:260,t:12600,l:15,x:80}};
-let old=JSON.parse(localStorage.getItem('LUMI_V10')||localStorage.getItem('LUMI_PRO_FINAL')||localStorage.getItem('LUMI_MASTER')||'null');
+let old=JSON.parse(localStorage.getItem('LUMI_V11')||localStorage.getItem('LUMI_V10')||localStorage.getItem('LUMI_PRO_FINAL')||'null');
 let mc='OK-'+(1000+Math.floor(Math.random()*8999));
-let st=JSON.parse(localStorage.getItem('LUMI_V11'))||(old?{...old,ovens:old.ovens||[],refCodes:old.refCodes||[],myRef:old.myRef||mc}:{name:'',av:'🍓',coins:1000,xp:0,lvl:1,bot:false,bid:50000,aucTitle:'Qirollik Oltin Qulupnayi',aucEnd:Date.now()+86400000,hist:[],used:[],inv:{strawberry:0,blueberry:0,banana:0,mandarin:0,choco:0},plots:[{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0}],ovens:[],day:0,lastDay:'',refs:0,refCodes:[],myRef:mc,lastSpin:''});
+let st=JSON.parse(localStorage.getItem('LUMI_V12'))||(old?{...old,ovens:old.ovens||[],refCodes:old.refCodes||[],myRef:old.myRef||mc}:{name:'',av:'🍓',coins:1000,xp:0,lvl:1,bot:false,bid:50000,aucTitle:'Qirollik Oltin Qulupnayi',aucEnd:Date.now()+86400000,hist:[],used:[],inv:{strawberry:0,blueberry:0,banana:0,mandarin:0,choco:0},plots:[{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0}],ovens:[],day:0,lastDay:'',refs:0,refCodes:[],myRef:mc,lastSpin:''});
 let curFarm=0,sel=0,taps=0,selAv=st.av||'🍓',mOn=false,mT=null,ac=null;
+
 function playN(f,d){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ac.currentTime);g.gain.setValueAtTime(0.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function toggleMusic(){mOn=!mOn;document.getElementById('sndBtn').innerText=mOn?'🎶 Yoqilgan':'🎵 Musiqa';if(mOn){let ns=[523,659,784,1046,784,659],x=0;playN(ns[0],0.4);mT=setInterval(()=>{x=(x+1)%ns.length;playN(ns[x],0.45)},550)}else clearInterval(mT)}
-function save(){localStorage.setItem('LUMI_V11',JSON.stringify(st));render()}
+function save(){localStorage.setItem('LUMI_V12',JSON.stringify(st));render()}
 function randNick(){document.getElementById('nInp').value=NICKS[Math.floor(Math.random()*NICKS.length)]}
 function pickAv(a){selAv=a;renderAvs()}
 function renderAvs(){const d=document.getElementById('av-opts');if(d)d.innerHTML=AVS.map(a=>'<div onclick="pickAv(\''+a+'\')" style="font-size:24px;padding:6px;border-radius:10px;background:'+(selAv===a?'#2ecc71':'#0d1a13')+';cursor:pointer">'+a+'</div>').join('')}
@@ -139,7 +142,7 @@ function fmt(s){if(s<=0)return'00:00:00';let h=Math.floor(s/3600),m=Math.floor((
 function openFarm(f){curFarm=f;document.getElementById('farm-list').style.display='none';document.getElementById('farm-inside').style.display='block';document.getElementById('farm-title').innerText=(f+1)+'-Issiqxona';render()}
 function closeFarm(){document.getElementById('farm-list').style.display='block';document.getElementById('farm-inside').style.display='none'}
 function fastGrow(){let any=false;st.plots.forEach(p=>{if(p.c&&p.e>Date.now()){p.e-=900000;any=true}});if(!any)return alert('O‘sayotgan ekin yo‘q!');if(st.coins<200)return alert('200 ⭐ kerak!');st.coins-=200;save()}
-function render(){
+
 function render(){
 let nm=st.name||'Mijoz';
 document.getElementById('unm').innerText=nm;
@@ -168,11 +171,9 @@ ov.innerHTML=(st.ovens||[]).map((o,idx)=>{let lf=Math.ceil((o.e-now)/1000);retur
 
 if(st.lvl<5){document.getElementById('auc-lock').style.display='block';document.getElementById('auc-open').style.display='none'}
 else{document.getElementById('auc-lock').style.display='none';document.getElementById('auc-open').style.display='block';document.getElementById('auc-title').innerText=st.aucTitle;document.getElementById('bid').innerText=st.bid.toLocaleString();let al=Math.ceil(((st.aucEnd||now+86400000)-now)/1000);document.getElementById('auc-timer').innerText=al>0?'⏳ '+fmt(al):'🏁 Tugadi!';document.getElementById('bid-hist').innerHTML=(st.hist||[]).length?(st.hist.slice(0,5).map((h,x)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+(x+1)+'. '+h.n+'</span><b>'+h.b.toLocaleString()+' ⭐</b></div>').join('')):'Hali stavka yo‘q'}
-
 document.getElementById('top-list').innerHTML='<div style="display:flex;justify-content:space-between;padding:4px 0"><span>1. '+(st.av||'🍓')+' '+nm+'</span><b>'+st.coins.toLocaleString()+' ⭐</b></div>';
-if(ch)localStorage.setItem('LUMI_V11',JSON.stringify(st));
+if(ch)localStorage.setItem('LUMI_V12',JSON.stringify(st));
 }
-
 function clkP(i){if(st.lvl<LVLS[i])return;let p=st.plots[i];if(!p.c){sel=i;const od=document.getElementById('sopt');od.innerHTML='';Object.keys(FR).forEach(k=>{let f=FR[k],lk=st.lvl<f.l;od.innerHTML+='<div onclick="plant(\''+k+'\')" style="background:#13241b;border:1.5px solid #3c634c;border-radius:12px;padding:10px;text-align:center;cursor:pointer;opacity:'+(lk?.45:1)+'"><div style="font-size:26px">'+f.i+'</div><b>'+f.n+'</b><div style="font-size:10px;color:#f1c40f">'+(lk?f.l+'-daraja':f.c+'⭐ • '+(f.t/60)+'m')+'</div></div>'});openM('seedM')}else if(Date.now()>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;save()}}
 function plant(k){let f=FR[k];if(st.lvl<f.l)return alert(f.l+'-daraja kerak!');if(st.coins<f.c)return alert('Tanga yetarli emas!');st.coins-=f.c;st.plots[sel]={c:k,e:Date.now()+f.t*1000};closeM('seedM');save()}
 function buyBot(){if(st.bot)return;if(st.coins<170000)return alert('170 000 ⭐ kerak!');st.coins-=170000;st.bot=true;save()}
