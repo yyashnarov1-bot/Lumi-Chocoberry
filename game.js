@@ -83,7 +83,7 @@ function render(){
   document.getElementById('cns').innerText=st.coins.toLocaleString();
   ['strawberry','blueberry','banana','mandarin','choco'].forEach(k=>document.getElementById('i-'+k).innerText=st.inv[k]||0);
   document.getElementById('xpt').innerText=st.lvl+'-daraja • '+st.xp+'/'+(st.lvl*100)+' XP';
-  document.getElementById('xpf').style.width=Math.min(100,(st.xp/(st.lvl*100))*100)+'%';
+  <script src="game.js?v=2"></script>
   document.getElementById('onl').innerText=((st.refs||0)+1)+' kishi';
   if(st.bot){document.getElementById('bd').innerText='✅ Faol! O‘zi ekib teradi';document.getElementById('bb').innerText='Ishlamoqda';document.getElementById('bb').disabled=true}
 
