@@ -3,153 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Lumi Chocoberry</title>
+<title>Lumi Chocoberry 3D</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#162b20;color:#fff;min-height:100vh;padding-bottom:80px}
-.hd{background:#0f1f17;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #3c634c}
-.pr{display:flex;align-items:center;gap:10px;cursor:pointer}
-.av{width:40px;height:40px;border-radius:50%;background:#e67e22;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;border:2px solid #f1c40f}
-.bg{background:#2ecc71;font-size:10px;padding:2px 6px;border-radius:6px;color:#0b1f13;font-weight:bold}
-.xb{width:125px;height:14px;background:#09140e;border-radius:8px;margin-top:4px;overflow:hidden;position:relative;border:1px solid #3c634c}
-.xf{height:100%;background:#2ecc71;width:10%;transition:.3s}
-.xt{position:absolute;width:100%;text-align:center;font-size:9px;top:1px;font-weight:bold}
-.cb{background:#09140e;border:1.5px solid #f1c40f;border-radius:20px;padding:5px 10px;display:flex;align-items:center;gap:8px;font-weight:bold}
-.pb{background:#27ae60;color:#fff;border:none;width:24px;height:24px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
-.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e382a;padding:8px;margin:10px 14px;border-radius:14px;border:1px solid #3c634c}
-.ii{text-align:center;font-size:11px;background:#11241a;padding:6px 2px;border-radius:10px}
-.ii span{display:block;font-size:15px;font-weight:bold;color:#f1c40f;margin-top:2px}
-.sec{display:none;padding:0 14px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;user-select:none}
+body{background:radial-gradient(circle at top,#224231,#102118);color:#fff;min-height:100vh;padding-bottom:84px}
+.hd{background:rgba(13,28,20,.95);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #3c634c;position:sticky;top:0;z-index:50}
+.pr{display:flex;align-items:center;gap:8px;cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff9f1c,#e71d36);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;border:2px solid #f1c40f;box-shadow:0 2px 8px rgba(241,196,15,.4)}
+.bg{background:linear-gradient(90deg,#2ecc71,#a3e635);font-size:9px;padding:2px 6px;border-radius:6px;color:#0b1f13;font-weight:bold}
+.xb{width:118px;height:13px;background:#09140e;border-radius:8px;margin-top:4px;overflow:hidden;position:relative;border:1px solid #3c634c}
+.xf{height:100%;background:linear-gradient(90deg,#2ecc71,#a3e635);width:10%;transition:.3s}
+.xt{position:absolute;width:100%;text-align:center;font-size:8px;top:1px;font-weight:bold}
+.r-box{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.onl{font-size:10px;color:#a3e635;background:#0d1f16;padding:2px 8px;border-radius:10px;border:1px solid #2e5941;display:flex;align-items:center;gap:4px}
+.dot{width:6px;height:6px;background:#2ecc71;border-radius:50%;animation:blk 1.2s infinite}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.2}}
+.cb{background:#09140e;border:1.5px solid #f1c40f;border-radius:20px;padding:4px 9px;display:flex;align-items:center;gap:6px;font-weight:bold;font-size:13px}
+.pb{background:linear-gradient(180deg,#2ecc71,#27ae60);color:#fff;border:none;width:22px;height:22px;border-radius:50%;font-size:16px;font-weight:bold;cursor:pointer}
+
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(24,48,35,.9);padding:8px;margin:10px 12px;border-radius:14px;border:1px solid #3c634c}
+.ii{text-align:center;font-size:11px;background:#0f2117;padding:6px 2px;border-radius:10px}
+.ii span{display:block;font-size:14px;font-weight:bold;color:#f1c40f;margin-top:2px}
+.sec{display:none;padding:0 12px}
 .sec.act{display:block}
-.tt{text-align:center;background:#d4b475;color:#2c1e0f;font-weight:bold;padding:8px;border-radius:12px;margin-bottom:12px;font-size:14px}
-.bb{background:#1b364d;border:1.5px solid #3498db;border-radius:14px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.tt{text-align:center;background:linear-gradient(180deg,#e6c88a,#c29e59);color:#2c1e0f;font-weight:bold;padding:8px;border-radius:12px;margin-bottom:12px;font-size:13px;box-shadow:0 3px 0 #8a6c32}
+
+.bb{background:linear-gradient(135deg,#1d3d59,#13283b);border:1.5px solid #3498db;border-radius:14px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pl{background:#244232;border:2px solid #48755c;border-radius:16px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #101f17}
-.pl.lk{background:#122119;border-color:#2a4033;opacity:.7;box-shadow:none}
-.pi{font-size:38px;margin:6px 0}
-.ps{background:#0f1f17;padding:5px;border-radius:9px;font-size:11px;font-weight:bold;color:#a3e635}
-.cd{background:#244232;border:1.5px solid #3c634c;border-radius:15px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.bt{background:#27ae60;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
-.btg{background:#f39c12;color:#1a1a1a}
-.btb{background:#2980b9;color:#fff}
-.btr{background:#c0392b;color:#fff}
-.au{background:#3d1c2e;border:2px solid #f1c40f;border-radius:16px;padding:16px;text-align:center}
-.nv{position:fixed;bottom:0;left:0;width:100%;background:#0c1912;display:flex;justify-content:space-around;padding:8px 0 12px;border-top:2px solid #2e4e3b}
-.nb{background:none;border:none;color:#8fa899;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+/* 3D Issiqxona tuproq egatlari */
+.pl{background:linear-gradient(180deg,#5c3a21 0%,#3d2514 100%);border:3px solid #8c5a32;border-radius:18px;padding:10px;text-align:center;cursor:pointer;box-shadow:0 6px 0 #26160b,inset 0 4px 10px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.pl::before{content:'';position:absolute;inset:6px;border-radius:12px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18),rgba(0,0,0,.18) 6px,transparent 6px,transparent 12px);pointer-events:none}
+.pl:active{transform:translateY(3px);box-shadow:0 3px 0 #26160b}
+.pl.lk{background:linear-gradient(180deg,#23332a,#15211a);border-color:#3a5244;box-shadow:none;opacity:.8}
+.pl.lk::before{display:none}
+.pi{font-size:40px;margin:4px 0;position:relative;z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.ps{background:rgba(12,24,18,.9);padding:5px;border-radius:9px;font-size:11px;font-weight:bold;color:#a3e635;position:relative;z-index:2;border:1px solid rgba(255,255,255,.1)}
+
+.cd{background:linear-gradient(180deg,#264735,#1b3326);border:1.5px solid #3c634c;border-radius:15px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 #102118}
+.bt{background:linear-gradient(180deg,#2ecc71,#27ae60);color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer;box-shadow:0 3px 0 #1e8449}
+.bt:active{transform:translateY(2px);box-shadow:none}
+.btg{background:linear-gradient(180deg,#f1c40f,#f39c12);color:#1a1a1a;box-shadow:0 3px 0 #b9770e}
+.btb{background:linear-gradient(180deg,#3498db,#2980b9);color:#fff;box-shadow:0 3px 0 #1c5980}
+.btr{background:linear-gradient(180deg,#e74c3c,#c0392b);color:#fff;box-shadow:0 3px 0 #922b21}
+
+.au{background:linear-gradient(135deg,#4a1c36,#260e1c);border:2px solid #f1c40f;border-radius:16px;padding:14px;text-align:center}
+.tmr{background:#1a0812;border:1px solid #e74c3c;color:#ff7675;padding:5px 10px;border-radius:10px;font-family:monospace;font-size:14px;font-weight:bold;display:inline-block;margin:6px 0}
+.hist{background:rgba(0,0,0,.35);border-radius:12px;padding:8px;margin-top:10px;text-align:left;max-height:130px;overflow-y:auto}
+.h-row{display:flex;justify-content:space-between;font-size:11px;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+
+.nv{position:fixed;bottom:0;left:0;width:100%;background:#0b1711;display:flex;justify-content:space-around;padding:7px 0 11px;border-top:2px solid #2e4e3b;z-index:50}
+.nb{background:none;border:none;color:#8fa899;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .nb.act{color:#f1c40f;font-weight:bold}
-.nb span{font-size:20px}
+.nb span{font-size:19px}
+
 .md{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:14px;z-index:99;overflow-y:auto}
 .md.open{display:flex}
-.mb{background:#1e3528;border:2px solid #f1c40f;border-radius:18px;padding:16px;width:100%;max-width:360px;text-align:center}
-.pk{background:#13241b;border:1px solid #3c634c;border-radius:10px;padding:7px 10px;margin:4px 0;font-size:12px;display:flex;justify-content:space-between}
-.cn{background:#101f17;padding:9px;border-radius:10px;font-family:monospace;font-size:15px;margin:8px 0 4px;border:1px dashed #f1c40f;color:#f1c40f}
+.mb{background:#1b3326;border:2px solid #f1c40f;border-radius:18px;padding:16px;width:100%;max-width:360px;text-align:center}
+.pk{background:#11241a;border:1px solid #3c634c;border-radius:10px;padding:7px 10px;margin:4px 0;font-size:12px;display:flex;justify-content:space-between}
+.cn{background:#0c1a12;padding:9px;border-radius:10px;font-family:monospace;font-size:15px;margin:8px 0 4px;border:1px dashed #f1c40f;color:#f1c40f}
 .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.sb{background:#13241b;border:1.5px solid #3c634c;border-radius:12px;padding:10px;color:#fff;text-align:center;cursor:pointer}
+.sb{background:#11241a;border:1.5px solid #3c634c;border-radius:12px;padding:10px;color:#fff;text-align:center;cursor:pointer}
 .sb.dis{opacity:.45}
-.inp{width:100%;padding:9px;border-radius:10px;border:1.5px solid #f1c40f;background:#101f17;color:#fff;font-size:14px;margin:8px 0;text-align:center}
+.inp{width:100%;padding:9px;border-radius:10px;border:1.5px solid #f1c40f;background:#0c1a12;color:#fff;font-size:14px;margin:6px 0;text-align:center}
 </style>
 </head>
 <body>
+
 <div class="hd">
-<div class="pr" onclick="openM('nameM')"><div class="av" id="avt">L</div><div><h3 style="font-size:14px"><span id="unm">Mijoz</span> ✏️ <span class="bg">FERMA</span></h3><div class="xb"><div class="xf" id="xpf"></div><div class="xt" id="xpt">1-daraja • 0 XP</div></div></div></div>
-<div class="cb"><span>⭐ <span id="cns">1 000</span></span><button class="pb" onclick="openM('coinM')">+</button></div>
+  <div class="pr" onclick="openM('nameM')">
+    <div class="av" id="avt">L</div>
+    <div>
+      <h3 style="font-size:13px"><span id="unm">Mijoz</span> ✏️ <span class="bg">FERMA</span></h3>
+      <div class="xb"><div class="xf" id="xpf"></div><div class="xt" id="xpt">1-daraja • 0 XP</div></div>
+    </div>
+  </div>
+  <div class="r-box">
+    <div class="onl"><span class="dot"></span> <span id="onlCnt">24</span> onlayn</div>
+    <div class="cb"><span>⭐ <span id="cns">1 000</span></span><button class="pb" onclick="openM('coinM')">+</button></div>
+  </div>
 </div>
+
 <div class="inv">
-<div class="ii">🍓 Qulupnay<span id="i-strawberry">0</span></div>
-<div class="ii">🫐 Golubika<span id="i-blueberry">0</span></div>
-<div class="ii">🍌 Banan<span id="i-banana">0</span></div>
-<div class="ii">🍊 Mandarin<span id="i-mandarin">0</span></div>
+  <div class="ii">🍓 Qulupnay<span id="i-strawberry">0</span></div>
+  <div class="ii">🫐 Golubika<span id="i-blueberry">0</span></div>
+  <div class="ii">🍌 Banan<span id="i-banana">0</span></div>
+  <div class="ii">🍊 Mandarin<span id="i-mandarin">0</span></div>
 </div>
+
+<!-- 1. ISSIQXONA -->
 <div id="t-farm" class="sec act">
-<div class="bb"><div><h4 style="font-size:13px;color:#5dade2">🤖 Avto-Bot Fermer</h4><p id="bd" style="font-size:11px;color:#b2c9bc">O‘zi ekadi va pishganda terib oladi</p></div><button id="bb" class="bt btb" onclick="buyBot()">170 000 ⭐</button></div>
-<div class="tt">🌱 Issiqxona (6 ta yer maydoni)</div>
-<div class="gr" id="plots"></div>
+  <div class="bb">
+    <div><h4 style="font-size:13px;color:#5dade2">🤖 Avto-Bot Fermer</h4><p id="bd" style="font-size:11px;color:#b2c9bc">O‘zi ekadi va pishganda terib oladi</p></div>
+    <button id="bb" class="bt btb" onclick="buyBot()">170 000 ⭐</button>
+  </div>
+  <div class="tt">🌱 Issiqxona (6 ta yer maydoni)</div>
+  <div class="gr" id="plots"></div>
 </div>
+
+<!-- 2. USTAXONA -->
 <div id="t-fac" class="sec">
-<div class="tt">🍫 Shokolad tayyorlash va sotish</div>
-<div id="oven"></div>
-<div class="cd"><div><h4>🍓 Qulupnayli shokolad</h4><p style="font-size:11px;color:#b2c9bc">3 ta 🍓 • Darhol tayyor • <b>+350 ⭐</b></p></div><button class="bt btg" onclick="fastChoco()">Tayyorlash</button></div>
-<div class="cd"><div><h4>🍊🫐 Mandarin + Golubika</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍊 + 2 ta 🫐 • ⏳ 45 daqiqa • <b>+1 800 ⭐</b></p></div><button class="bt" onclick="cook('mg',2700,1800)">Boshlash</button></div>
-<div class="cd"><div><h4>🍌🍊 Banan + Mandarin</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍌 + 2 ta 🍊 • ⏳ 1:30 soat • <b>+2 900 ⭐</b></p></div><button class="bt" onclick="cook('bm',5400,2900)">Boshlash</button></div>
+  <div class="tt">🍫 Shokolad tayyorlash va sotish</div>
+  <div id="oven"></div>
+  <div class="cd"><div><h4>🍓 Qulupnayli shokolad</h4><p style="font-size:11px;color:#b2c9bc">3 ta 🍓 • Darhol tayyor • <b>+350 ⭐</b></p></div><button class="bt btg" onclick="fastChoco()">Tayyorlash</button></div>
+  <div class="cd"><div><h4>🍊🫐 Mandarin + Golubika</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍊 + 2 ta 🫐 • ⏳ 45 daqiqa • <b>+1 800 ⭐</b></p></div><button class="bt" onclick="cook('mg',2700,1800)">Boshlash</button></div>
+  <div class="cd"><div><h4>🍌🍊 Banan + Mandarin</h4><p style="font-size:11px;color:#b2c9bc">2 ta 🍌 + 2 ta 🍊 • ⏳ 1:30 soat • <b>+2 900 ⭐</b></p></div><button class="bt" onclick="cook('bm',5400,2900)">Boshlash</button></div>
 </div>
+
+<!-- 3. AUKSION (5-darajadan) -->
 <div id="t-auc" class="sec">
-<div class="tt">🔨 Noyob Qulupnaylar Auksioni</div>
-<div class="au">
-<span style="background:#e74c3c;padding:3px 8px;border-radius:8px;font-size:11px">NOYOB LOT</span>
-<div style="font-size:52px;margin:6px 0">🍓👑</div>
-<h3 id="auc-title">Qirollik Oltin Qulupnayi</h3>
-<p style="font-size:12px;color:#ddd;margin-top:4px">Yutib olgan mijozga 1 quti real qulupnayli shokolad BEPUL yetkaziladi!</p>
-<div style="font-size:17px;color:#f1c40f;font-weight:bold;margin:8px 0">Narx: <span id="bid">50 000</span> ⭐</div>
-<p style="font-size:11px;color:#a3e635;margin-bottom:8px">Yetakchi: <b id="leader">Hali yo‘q</b></p>
-<button class="bt btg" style="width:100%" onclick="addBid()">+5 000 ⭐ Stavka qo‘yish</button>
+  <div class="tt">🔨 Noyob Qulupnaylar Auksioni</div>
+  <div id="auc-lock" class="au" style="display:none">
+    <div style="font-size:50px">🔒</div>
+    <h3 style="margin:8px 0">Auksion 5-darajadan ochiladi!</h3>
+    <p style="font-size:12px;color:#ddd">Issiqxonada meva o‘stirib va shokolad tayyorlab darajangizni oshiring.</p>
+  </div>
+  <div id="auc-open" class="au">
+    <span style="background:#e74c3c;padding:3px 8px;border-radius:8px;font-size:11px">NOYOB LOT</span>
+    <div style="font-size:48px;margin:4px 0">🍓👑</div>
+    <h3 id="auc-title">Qirollik Oltin Qulupnayi</h3>
+    <div class="tmr" id="auc-timer">⏳ 23:59:59</div>
+    <p style="font-size:11px;color:#ddd">G‘olibga 1 quti real qulupnayli shokolad BEPUL yetkaziladi!</p>
+    <div style="font-size:17px;color:#f1c40f;font-weight:bold;margin:6px 0">Hozirgi narx: <span id="bid">50 000</span> ⭐</div>
+    <button class="bt btg" style="width:100%" onclick="addBid()">+5 000 ⭐ Stavka qo‘yish</button>
+    <div class="hist" id="bid-hist"></div>
+  </div>
 </div>
+
+<!-- 4. REAL SHOKOLADLAR KATALOGI -->
+<div id="t-shop" class="sec">
+  <div class="tt">🛍 Lumi Chocoberry — Real narxlar</div>
+<div class="cd"><div><h4>🍓 Mini Box (6 dona)</h4><p style="font-size:11px;color:#b2c9bc">Sutli va oq shokoladli qulupnaylar</p></div><button class="bt btg" onclick="orderBox('Mini Box 6 dona')">65 000 so‘m</button></div>
+<div class="cd"><div><h4>🍫 Classic Box (12 dona)</h4><p style="font-size:11px;color:#b2c9bc">Belgiya shokoladi va yong‘oq sepilgan</p></div><button class="bt btg" onclick="orderBox('Classic Box 12 dona')">120 000 so‘m</button></div>
+<div class="cd"><div><h4>👑 Royal VIP Set (24 dona)</h4><p style="font-size:11px;color:#b2c9bc">Oltin bezakli maxsus sovg‘a qutisi</p></div><button class="bt btg" onclick="orderBox('Royal VIP Set 24 dona')">220 000 so‘m</button></div>
 </div>
+
+<!-- 5. SOVG'ALAR -->
 <div id="t-gift" class="sec">
 <div class="tt" onclick="tapAdmin()">🎁 Yutilgan bepul shokoladlar</div>
-<div id="gift-box" style="text-align:center;color:#8fa899;padding:20px">Hozircha yutuqlar yo‘q. Auksionda qatnashib noyob qulupnay yutib oling!</div>
+<div style="text-align:center;color:#8fa899;padding:20px">Hozircha yutuqlar yo‘q. Auksionda qatnashib noyob qulupnay yutib oling!</div>
 </div>
+
 <div class="nv">
 <button class="nb act" onclick="tab('farm',this)"><span>🌱</span>Issiqxona</button>
 <button class="nb" onclick="tab('fac',this)"><span>🍫</span>Ustaxona</button>
 <button class="nb" onclick="tab('auc',this)"><span>🔨</span>Auksion</button>
+<button class="nb" onclick="tab('shop',this)"><span>🛍</span>Katalog</button>
 <button class="nb" onclick="tab('gift',this)"><span>🎁</span>Sovg‘alar</button>
 </div>
 
-<!-- ISM OYNASI -->
-<div class="md" id="nameM"><div class="mb"><h3>👤 Ismingizni kiriting</h3><input class="inp" id="nInp" placeholder="Masalan: Jasur"><button class="bt btg" style="width:100%" onclick="saveName()">Saqlash</button></div></div>
+<!-- PROFIL VA AVATARKA -->
+<div class="md" id="nameM"><div class="mb">
+<h3>👑 Profil va Chiroyli Nik</h3>
+<div class="av-list" id="av-opts"></div>
+<input class="inp" id="nInp" placeholder="Ism yoki nik yozing">
+<button class="bt btb" style="width:100%;margin-bottom:6px" onclick="randNick()">🎲 Chiroyli nik tanlash</button>
+<button class="bt btg" style="width:100%" onclick="saveName()">✅ Saqlash</button>
+</div></div>
 
 <!-- MEVA TANLASH -->
 <div class="md" id="seedM"><div class="mb"><h3>🌱 Meva tanlang</h3><div class="sg" id="sopt"></div><button class="bt btg" style="width:100%;margin-top:12px" onclick="closeM('seedM')">Bekor qilish</button></div></div>
 
-<!-- TANGA VA KOD KIRITISH -->
+<!-- TANGA OYNASI -->
 <div class="md" id="coinM"><div class="mb">
 <h3>⭐ Tanga sotib olish</h3>
 <div style="margin-top:6px"><div class="pk"><span>⭐ 50 000 tanga</span><b>15 000 so‘m</b></div><div class="pk"><span>⭐ 120 000 tanga</span><b>30 000 so‘m</b></div><div class="pk"><span>⭐ 250 000 tanga</span><b>50 000 so‘m</b></div></div>
 <div class="cn">5614 6846 0755 2450</div>
 <p style="font-size:11px;color:#f1c40f;margin-bottom:6px"><b>BOZOROVA MAHLIYO</b></p>
-<div style="display:flex;gap:6px;margin-bottom:10px">
-<button class="bt" style="flex:1" onclick="copyC()">📋 Karta</button>
-<button class="bt btb" style="flex:1" onclick="sendR()">📤 Chek (@yashnarov)</button>
-</div>
-<hr style="border-color:#3c634c;margin-bottom:8px">
-<p style="font-size:12px;color:#a3e635">🎟 Admin bergan tanga kodini kiriting:</p>
-<input class="inp" id="promoInp" placeholder="LUMI-50000-XXXX">
-<button class="bt btg" style="width:100%;margin-bottom:6px" onclick="redeemCode()">✅ Tangani qabul qilish</button>
+<div style="display:flex;gap:6px;margin-bottom:8px"><button class="bt" style="flex:1" onclick="copyC()">📋 Karta</button><button class="bt btb" style="flex:1" onclick="sendR()">📤 Chek (@yashnarov)</button></div>
+<input class="inp" id="promoInp" placeholder="Admin kodi: LUMI-50000-XXXX">
+<button class="bt btg" style="width:100%;margin-bottom:6px" onclick="redeemCode()">✅ Kodni faollashtirish</button>
 <button class="bt btr" style="width:100%" onclick="closeM('coinM')">Yopish</button>
 </div></div>
 
-<!-- MAXFIY ADMIN PANEL -->
+<!-- ADMIN PANEL -->
 <div class="md" id="adminM"><div class="mb">
-<h3>👑 Admin Boshqaruv Paneli</h3>
-<p style="font-size:11px;color:#a3e635;margin-top:4px">1. Mijoz uchun tanga kodi yaratish:</p>
-<input class="inp" id="admAmt" type="number" placeholder="Tanga soni (masalan: 50000)">
-<button class="bt" style="width:100%" onclick="genCode()">🔑 Kod yaratish va nusxalash</button>
+<h3>👑 Admin Panel (Ayyub2027)</h3>
+<input class="inp" id="admAmt" type="number" placeholder="Tanga miqdori (masalan: 50000)">
+<button class="bt" style="width:100%;margin-bottom:8px" onclick="genCode()">🔑 Tanga kodi yaratish</button>
 <div id="genOut" class="cn" style="display:none"></div>
-<hr style="border-color:#3c634c;margin:10px 0">
-<p style="font-size:11px;color:#f1c40f">2. Auksion lotini yangilash:</p>
-<input class="inp" id="admLot" placeholder="Yangi qulupnay nomi">
-<input class="inp" id="admBid" type="number" placeholder="Boshlang‘ich narxi (tanga)">
-<button class="bt btg" style="width:100%;margin-bottom:8px" onclick="updAuc()">🔨 Auksionni yangilash</button>
-<button class="bt btb" style="width:100%;margin-bottom:8px" onclick="selfCoins()">➕ O‘zimga +500 000 ⭐</button>
+<input class="inp" id="admLot" placeholder="Yangi auksion loti nomi">
+<input class="inp" id="admBid" type="number" placeholder="Boshlang‘ich narx (tanga)">
+<input class="inp" id="admHrs" type="number" placeholder="Necha soat davom etadi (masalan: 24)">
+<button class="bt btb" style="width:100%;margin-bottom:6px" onclick="updAuc()">🔨 Auksionni yangilash</button>
+<button class="bt btg" style="width:100%;margin-bottom:6px" onclick="selfCoins()">➕ O‘zimga +500 000 ⭐</button>
 <button class="bt btr" style="width:100%" onclick="closeM('adminM')">Chiqish</button>
 </div></div>
+
 <script>
 const LV=[1,1,5,10,20,30];
+const AVS=['🍓','🍫','👑','💎','🦊','🦁','🦄','🔥'];
+const NICKS=['👑 ChocoKing','🍓 BerryQueen','💎 DiamondFarmer','🍫 SweetBoss','🔥 LumiStar','🦊 GoldenFox'];
 const FR={strawberry:{n:'Qulupnay',i:'🍓',c:50,t:3600,l:1,x:15},blueberry:{n:'Golubika',i:'🫐',c:100,t:7200,l:1,x:30},banana:{n:'Banan',i:'🍌',c:180,t:10800,l:5,x:50},mandarin:{n:'Mandarin',i:'🍊',c:260,t:14400,l:15,x:80}};
-let st=JSON.parse(localStorage.getItem('lumi_v8'))||{name:'',coins:1000,xp:0,lvl:1,bot:false,bid:50000,aucTitle:'Qirollik Oltin Qulupnayi',leader:'Hali yo‘q',used:[],inv:{strawberry:0,blueberry:0,banana:0,mandarin:0},plots:[{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0}],oven:null};
-let sel=0,taps=0;
-function save(){localStorage.setItem('lumi_v8',JSON.stringify(st));render()}
-function saveName(){let v=document.getElementById('nInp').value.trim();if(!v)return alert('Ismingizni yozing!');st.name=v;closeM('nameM');save()}
+let old=JSON.parse(localStorage.getItem('lumi_v8')||localStorage.getItem('lumi_v7')||'null');
+let st=JSON.parse(localStorage.getItem('LUMI_MASTER'))||(old?{...old,av:'🍓',aucEnd:Date.now()+86400000,hist:[{n:'👑 ChocoKing',b:50000}]}:{name:'',av:'🍓',coins:1000,xp:0,lvl:1,bot:false,bid:50000,aucTitle:'Qirollik Oltin Qulupnayi',aucEnd:Date.now()+86400000,hist:[{n:'👑 ChocoKing',b:50000}],used:[],inv:{strawberry:0,blueberry:0,banana:0,mandarin:0},plots:[{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0},{c:null,e:0}],oven:null});
+let sel=0,taps=0,selAv=st.av||'🍓';
+function save(){localStorage.setItem('LUMI_MASTER',JSON.stringify(st));render()}
+function randNick(){document.getElementById('nInp').value=NICKS[Math.floor(Math.random()*NICKS.length)]}
+function pickAv(a){selAv=a;renderAvs()}
+function renderAvs(){const d=document.getElementById('av-opts');if(!d)return;d.innerHTML=AVS.map(a=>'<div class="av-opt '+(selAv===a?'sel':'')+'" onclick="pickAv(\''+a+'\')">'+a+'</div>').join('')}
+function saveName(){let v=document.getElementById('nInp').value.trim();if(!v)return alert('Nik yozing!');st.name=v;st.av=selAv;closeM('nameM');save()}
 function addXP(a){st.xp+=a;while(st.xp>=st.lvl*100){st.xp-=st.lvl*100;st.lvl++}}
-function fmt(s){let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h>0?h+'s ':'')+(m>0?m+'d ':'')+sc+'s'}
+function fmt(s){if(s<=0)return'00:00:00';let h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return(h<10?'0'+h:h)+':'+(m<10?'0'+m:m)+':'+(sc<10?'0'+sc:sc)}
 function render(){
 let nm=st.name||'Mijoz';
-document.getElementById('unm').innerText=nm;document.getElementById('avt').innerText=nm.charAt(0).toUpperCase();
+document.getElementById('unm').innerText=nm;document.getElementById('avt').innerText=st.av||'🍓';
 document.getElementById('cns').innerText=st.coins.toLocaleString();
 ['strawberry','blueberry','banana','mandarin'].forEach(k=>document.getElementById('i-'+k).innerText=st.inv[k]);
-document.getElementById('auc-title').innerText=st.aucTitle;
-document.getElementById('bid').innerText=st.bid.toLocaleString();
-document.getElementById('leader').innerText=st.leader;
 document.getElementById('xpt').innerText=st.lvl+'-daraja • '+st.xp+'/'+(st.lvl*100)+' XP';
 document.getElementById('xpf').style.width=Math.min(100,(st.xp/(st.lvl*100))*100)+'%';
 if(st.bot){document.getElementById('bd').innerText='✅ Faol! O‘zi ekib terib olmoqda';document.getElementById('bb').innerText='Ishlamoqda';document.getElementById('bb').disabled=true}
@@ -157,32 +216,36 @@ const now=Date.now();let ch=false;
 if(st.bot){st.plots.forEach((p,i)=>{if(st.lvl>=LV[i]){if(p.c&&now>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;ch=true}if(!p.c&&st.coins>=50){st.coins-=50;p.c='strawberry';p.e=now+3600000;ch=true}}})}
 const pd=document.getElementById('plots');pd.innerHTML='';
 st.plots.forEach((p,i)=>{
-let rl=LV[i];if(st.lvl<rl){pd.innerHTML+='<div class="pl lk"><div class="pi">🔒</div><div class="ps">'+rl+'-darajada ochiladi</div></div>';return}
-let ic='🟫',tx='Ekish (+)',rd=false;
-if(p.c){let lf=Math.ceil((p.e-now)/1000);if(lf<=0){ic=FR[p.c].i;tx='✨ Terib olish!';rd=true}else{ic='🌱';tx='⏳ '+fmt(lf)}}
+let rl=LV[i];if(st.lvl<rl){pd.innerHTML+='<div class="pl lk"><div class="pi">🔒</div><div class="ps">'+rl+'-darajada</div></div>';return}
+let ic='🌱',tx='Ekish (+)',rd=false;
+if(p.c){let lf=Math.ceil((p.e-now)/1000);if(lf<=0){ic=FR[p.c].i;tx='✨ Terib olish!';rd=true}else{ic='🌿';tx='⏳ '+fmt(lf)}}
 pd.innerHTML+='<div class="pl" onclick="clkP('+i+')"><div class="pi">'+ic+'</div><div class="ps" style="'+(rd?'color:#f1c40f':'')+'">'+tx+'</div></div>';
 });
 const ov=document.getElementById('oven');
 if(st.oven){let lf=Math.ceil((st.oven.e-now)/1000);ov.innerHTML=lf<=0?'<div class="cd" style="border-color:#f1c40f"><div><h4>🍫 Tayyor!</h4><p style="font-size:12px;color:#f1c40f">+'+st.oven.r.toLocaleString()+' ⭐</p></div><button class="bt btg" onclick="claimO()">Sotish</button></div>':'<div class="cd"><div><h4>⏳ Tayyorlanmoqda...</h4><p style="font-size:12px;color:#a3e635">'+fmt(lf)+'</p></div><button class="bt" disabled>Kuting</button></div>'}else ov.innerHTML='';
-if(ch)localStorage.setItem('lumi_v8',JSON.stringify(st));
+if(st.lvl<5){document.getElementById('auc-lock').style.display='block';document.getElementById('auc-open').style.display='none'}
+else{document.getElementById('auc-lock').style.display='none';document.getElementById('auc-open').style.display='block';document.getElementById('auc-title').innerText=st.aucTitle;document.getElementById('bid').innerText=st.bid.toLocaleString();let al=Math.ceil(((st.aucEnd||now+86400000)-now)/1000);document.getElementById('auc-timer').innerText=al>0?'⏳ '+fmt(al):'🏁 Auksion tugadi!';document.getElementById('bid-hist').innerHTML=(st.hist||[]).slice(0,5).map((h,idx)=>'<div class="hist-row"><span>'+(idx+1)+'. '+h.n+'</span><b>'+h.b.toLocaleString()+' ⭐</b></div>').join('')}
+if(ch)localStorage.setItem('LUMI_MASTER',JSON.stringify(st));
 }
-function clkP(i){if(st.lvl<LV[i])return;let p=st.plots[i];if(!p.c){sel=i;const od=document.getElementById('sopt');od.innerHTML='';Object.keys(FR).forEach(k=>{let f=FR[k],lk=st.lvl<f.l;od.innerHTML+='<div class="sb '+(lk?'dis':'')+'" onclick="plant(\''+k+'\')"><div style="font-size:28px">'+f.i+'</div><b>'+f.n+'</b><div style="font-size:10px;color:#f1c40f;margin-top:3px">'+(lk?f.l+'-darajada':f.c+' ⭐ • '+(f.t/3600)+' soat')+'</div></div>'});openM('seedM')}else if(Date.now()>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;save()}}
+function clkP(i){if(st.lvl<LV[i])return;let p=st.plots[i];if(!p.c){sel=i;const od=document.getElementById('sopt');od.innerHTML='';Object.keys(FR).forEach(k=>{let f=FR[k],lk=st.lvl<f.l;od.innerHTML+='<div class="sb '+(lk?'dis':'')+'" onclick="plant(\''+k+'\')"><div style="font-size:26px">'+f.i+'</div><b>'+f.n+'</b><div style="font-size:10px;color:#f1c40f;margin-top:3px">'+(lk?f.l+'-darajada':f.c+' ⭐ • '+(f.t/3600)+'s')+'</div></div>'});openM('seedM')}else if(Date.now()>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;save()}}
 function plant(k){let f=FR[k];if(st.lvl<f.l)return alert(f.l+'-daraja kerak!');if(st.coins<f.c)return alert('Tanga yetarli emas!');st.coins-=f.c;st.plots[sel]={c:k,e:Date.now()+f.t*1000};closeM('seedM');save()}
 function buyBot(){if(st.bot)return;if(st.coins<170000)return alert('170 000 ⭐ kerak!');st.coins-=170000;st.bot=true;save()}
 function fastChoco(){if(st.inv.strawberry<3)return alert('3 ta 🍓 kerak!');st.inv.strawberry-=3;st.coins+=350;addXP(20);save()}
 function cook(tp,sc,rw){if(st.oven)return alert('Pech band!');if(tp==='mg'){if(st.inv.mandarin<2||st.inv.blueberry<2)return alert('2 ta 🍊 va 2 ta 🫐 kerak!');st.inv.mandarin-=2;st.inv.blueberry-=2}else{if(st.inv.banana<2||st.inv.mandarin<2)return alert('2 ta 🍌 va 2 ta 🍊 kerak!');st.inv.banana-=2;st.inv.mandarin-=2}st.oven={e:Date.now()+sc*1000,r:rw};save()}
 function claimO(){if(!st.oven||Date.now()<st.oven.e)return;st.coins+=st.oven.r;addXP(60);st.oven=null;save()}
-function addBid(){let nb=st.bid+5000;if(st.coins<nb)return alert('Tanga yetarli emas!');st.coins-=nb;st.bid=nb;st.leader=st.name||'Mijoz';alert('Stavka qabul qilindi!');save()}
+function addBid(){if(Date.now()>(st.aucEnd||Date.now()+1000))return alert('Auksion vaqti tugagan!');let nb=st.bid+5000;if(st.coins<nb)return alert('Tanga yetarli emas!');st.coins-=nb;st.bid=nb;st.hist=[{n:(st.av||'🍓')+' '+(st.name||'Mijoz'),b:nb},...(st.hist||[])];alert('Stavka qabul qilindi!');save()}
+function orderBox(b){alert(b+' buyurtma uchun @yashnarov ga yo‘naltirilmoqda!');location.href='tg://resolve?domain=yashnarov'}
 function tab(t,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));document.getElementById('t-'+t).classList.add('act');el.classList.add('act')}
-function openM(id){document.getElementById(id).classList.add('open')}
+function openM(id){if(id==='nameM')renderAvs();document.getElementById(id).classList.add('open')}
 function closeM(id){document.getElementById(id).classList.remove('open')}
 function copyC(){navigator.clipboard.writeText('5614684607552450');alert('Karta raqami nusxalandi!')}
 function sendR(){location.href='tg://resolve?domain=yashnarov'}
 function tapAdmin(){taps++;if(taps>=3){taps=0;let p=prompt('Admin parolini kiriting:');if(p==='Ayyub2027')openM('adminM');else if(p)alert('Parol noto‘g‘ri!')}}
-function genCode(){let a=parseInt(document.getElementById('admAmt').value);if(!a||a<=0)return alert('Tanga sonini yozing!');let r=Math.floor(1000+Math.random()*9000);let sig=(a*7+r)%97;let c='LUMI-'+a+'-'+r+sig;let box=document.getElementById('genOut');box.style.display='block';box.innerText=c;navigator.clipboard.writeText(c);alert('Kod yaratildi va nusxalandi: '+c)}
-function redeemCode(){let c=document.getElementById('promoInp').value.trim().toUpperCase();if(st.used.includes(c))return alert('Bu kod avval ishlatilgan!');let pt=c.split('-');if(pt.length!==3||pt[0]!=='LUMI')return alert('Noto‘g‘ri kod!');let a=parseInt(pt[1]),tail=pt[2];let r=parseInt(tail.slice(0,4)),sig=parseInt(tail.slice(4));if((a*7+r)%97!==sig)return alert('Kod yaroqsiz!');st.used.push(c);st.coins+=a;document.getElementById('promoInp').value='';closeM('coinM');alert('Tabriklaymiz! +'+a.toLocaleString()+' ⭐ qo‘shildi!');save()}
-function updAuc(){let t=document.getElementById('admLot').value.trim(),b=parseInt(document.getElementById('admBid').value);if(t)st.aucTitle=t;if(b>0){st.bid=b;st.leader='Hali yo‘q'}alert('Auksion yangilandi!');save()}
+function genCode(){let a=parseInt(document.getElementById('admAmt').value);if(!a||a<=0)return alert('Tanga sonini yozing!');let r=Math.floor(1000+Math.random()*9000);let sig=(a*7+r)%97;let c='LUMI-'+a+'-'+r+sig;let box=document.getElementById('genOut');box.style.display='block';box.innerText=c;navigator.clipboard.writeText(c);alert('Kod yaratildi: '+c)}
+function redeemCode(){let c=document.getElementById('promoInp').value.trim().toUpperCase();if(st.used.includes(c))return alert('Bu kod ishlatilgan!');let pt=c.split('-');if(pt.length!==3||pt[0]!=='LUMI')return alert('Noto‘g‘ri kod!');let a=parseInt(pt[1]),tail=pt[2];let r=parseInt(tail.slice(0,4)),sig=parseInt(tail.slice(4));if((a*7+r)%97!==sig)return alert('Kod yaroqsiz!');st.used.push(c);st.coins+=a;document.getElementById('promoInp').value='';closeM('coinM');alert('+'+a.toLocaleString()+' ⭐ qo‘shildi!');save()}
+function updAuc(){let t=document.getElementById('admLot').value.trim(),b=parseInt(document.getElementById('admBid').value),h=parseInt(document.getElementById('admHrs').value);if(t)st.aucTitle=t;if(b>0){st.bid=b;st.hist=[]}if(h>0)st.aucEnd=Date.now()+h*3600000;alert('Auksion yangilandi!');save()}
 function selfCoins(){st.coins+=500000;alert('+500 000 ⭐ qo‘shildi!');save()}
+setInterval(()=>{let el=document.getElementById('onl-cnt');if(el)el.innerText=Math.floor(18+Math.random()*14)},5000);
 if(!st.name)openM('nameM');
 setInterval(render,1000);render();
 </script>
