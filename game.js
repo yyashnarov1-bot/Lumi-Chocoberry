@@ -1,25 +1,9 @@
-setTimeout(()=>{let s=document.getElementById('splash');if(s){s.style.opacity='0';setTimeout(()=>s.remove(),600)}},1600);
-
 const GH_LVLS=[1,5,10,15,20,30];
 const AVS=['🍓','🍫','👑','💎','🦊','🦁','🦄','🔥'];
 const NICKS=['👑 ChocoKing','🍓 BerryQueen','💎 DiamondFarmer','🍫 SweetBoss','🔥 LumiStar','🦊 GoldenFox'];
 const FR={strawberry:{n:'Qulupnay',i:'🍓',c:50,t:1800,l:1,x:15},blueberry:{n:'Golubika',i:'🫐',c:100,t:5400,l:1,x:30},banana:{n:'Banan',i:'🍌',c:180,t:9000,l:5,x:50},mandarin:{n:'Mandarin',i:'🍊',c:260,t:12600,l:15,x:80}};
-const CHESTS=[
-  {n:'Yog‘och',i:'📦',c:5000,w:[68,22,7,2.4,0.5,0.1]},
-  {n:'Bronza',i:'🟫',c:15000,w:[55,27,11,5,1.7,0.3]},
-  {n:'Kumush',i:'⬜',c:30000,w:[42,30,16,8,3.2,0.8]},
-  {n:'Oltin',i:'🟨',c:60000,w:[28,30,22,13,5.5,1.5]},
-  {n:'Qirollik',i:'👑',c:110000,w:[15,26,28,19,9,3]},
-  {n:'Olmos',i:'💎',c:180000,w:[5,18,28,28,15,6]}
-];
-const TIERS=[
-  {id:'red',n:'Qizil',b:'🔴',cls:'g-red',req:5,sell:1000},
-  {id:'yel',n:'Sariq',b:'🟡',cls:'g-yel',req:4,sell:2500},
-  {id:'choc',n:'Shokolad',b:'🍫',cls:'g-choc',req:3,sell:5000},
-  {id:'silv',n:'Kumush',b:'✨',cls:'g-silv',req:2,sell:10000},
-  {id:'gold',n:'Tilla',b:'👑',cls:'g-gold',req:1,sell:20000},
-  {id:'diam',n:'Olmos',b:'💎',cls:'g-diam',req:1,sell:35000}
-];
+const CHESTS=[{n:'Yog‘och',i:'📦',c:5000,w:[68,22,7,2.4,0.5,0.1]},{n:'Bronza',i:'🟫',c:15000,w:[55,27,11,5,1.7,0.3]},{n:'Kumush',i:'⬜',c:30000,w:[42,30,16,8,3.2,0.8]},{n:'Oltin',i:'🟨',c:60000,w:[28,30,22,13,5.5,1.5]},{n:'Qirollik',i:'👑',c:110000,w:[15,26,28,19,9,3]},{n:'Olmos',i:'💎',c:180000,w:[5,18,28,28,15,6]}];
+const TIERS=[{id:'red',n:'Qizil',b:'🔴',cls:'g-red',req:5,sell:1000},{id:'yel',n:'Sariq',b:'🟡',cls:'g-yel',req:4,sell:2500},{id:'choc',n:'Shokolad',b:'🍫',cls:'g-choc',req:3,sell:5000},{id:'silv',n:'Kumush',b:'✨',cls:'g-silv',req:2,sell:10000},{id:'gold',n:'Tilla',b:'👑',cls:'g-gold',req:1,sell:20000},{id:'diam',n:'Olmos',b:'💎',cls:'g-diam',req:1,sell:35000}];
 
 function loadState(){
   let keys=['LUMI_PERMANENT','LUMI_V13','LUMI_V12','LUMI_V11','LUMI_V10','LUMI_PRO_FINAL','LUMI_MASTER','lumi_v8'];
@@ -55,26 +39,20 @@ function fastGrow(){let any=false;st.plots.forEach(p=>{if(p.c&&p.e>Date.now()){p
 
 function openChest(idx){
   let ch=CHESTS[idx];if(st.coins<ch.c)return alert(ch.c.toLocaleString()+' ⭐ kerak!');
-  st.coins-=ch.c;
-  let r=Math.random()*100,sum=0,win=0;
+  st.coins-=ch.c;let r=Math.random()*100,sum=0,win=0;
   for(let i=0;i<6;i++){sum+=ch.w[i];if(r<=sum){win=i;break}}
   let tr=TIERS[win],wf=FR[st.wk||'strawberry'];
-  st.col[tr.id]=(st.col[tr.id]||0)+1;
-  playN(880,0.25);spark(tr.b);
+  st.col[tr.id]=(st.col[tr.id]||0)+1;playN(880,0.25);spark(tr.b);
   document.getElementById('drop-card').innerHTML='<div class="g-card '+tr.cls+'" style="padding:14px"><div class="g-ico" style="font-size:38px">'+wf.i+'<span class="g-bdg">'+tr.b+'</span></div><h4>'+tr.n+' '+wf.n+'</h4><p style="font-size:11px;color:#a3e635;margin-top:4px">Sotish narxi: '+tr.sell.toLocaleString()+' ⭐</p></div>';
   openM('dropM');save();
 }
 function sellGem(id){if((st.col[id]||0)<=0)return;let tr=TIERS.find(t=>t.id===id);st.col[id]-=1;st.coins+=tr.sell;playN(650,0.15);save()}
-
 function claimCollection(){
   let ok=TIERS.every(t=>(st.col[t.id]||0)>=t.req);
-  if(!ok)return alert('Kolleksiya hali to‘liq emas! Barcha 6 ta turni kerakli miqdorda yig‘ing.');
+  if(!ok)return alert('Kolleksiya hali to‘liq emas!');
   TIERS.forEach(t=>st.col[t.id]-=t.req);
-  let wf=FR[st.wk||'strawberry'];
-  let code='WIN-'+wf.n.toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
-  st.coupons.push({code:code,txt:st.prizeTxt});spark('🎁');
-  alert('TABRIKLAYMIZ! Yutuq kuponi Yutuqlar bo‘limiga tushdi! Uni @yashnarov ga yuboring.');
-  save();
+  let wf=FR[st.wk||'strawberry'],code='WIN-'+wf.n.toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
+  st.coupons.push({code:code,txt:st.prizeTxt});spark('🎁');alert('TABRIKLAYMIZ! Kupon Yutuqlar bo‘limiga tushdi!');save();
 }
 
 function render(){
@@ -83,29 +61,15 @@ function render(){
   document.getElementById('cns').innerText=st.coins.toLocaleString();
   ['strawberry','blueberry','banana','mandarin','choco'].forEach(k=>document.getElementById('i-'+k).innerText=st.inv[k]||0);
   document.getElementById('xpt').innerText=st.lvl+'-daraja • '+st.xp+'/'+(st.lvl*100)+' XP';
-  <script src="game.js?v=2"></script>
+  document.getElementById('xpf').style.width=Math.min(100,(st.xp/(st.lvl*100))*100)+'%';
   document.getElementById('onl').innerText=((st.refs||0)+1)+' kishi';
   if(st.bot){document.getElementById('bd').innerText='✅ Faol! O‘zi ekib teradi';document.getElementById('bb').innerText='Ishlamoqda';document.getElementById('bb').disabled=true}
-
   const now=Date.now();let ch=false;
   if(st.bot){st.plots.forEach((p,i)=>{let gh=Math.floor(i/3);if(st.lvl>=GH_LVLS[gh]){if(p.c&&now>=p.e){st.inv[p.c]+=2;addXP(FR[p.c].x);p.c=null;ch=true}if(!p.c&&st.coins>=50){st.coins-=50;p.c='strawberry';p.e=now+1800000;ch=true}}})}
-
-  const gg=document.getElementById('gh-grid');
-  gg.innerHTML=GH_LVLS.map((lv,x)=>{
-    let lk=st.lvl<lv;
-    return '<div class="gh-card '+(lk?'lk':'')+'" onclick="openFarm('+x+')"><div class="gh-dome">'+(lk?'🔒':'🏡')+'</div><b style="font-size:12px">'+(x+1)+'-Issiqxona</b><div style="font-size:10px;color:'+(lk?'#ff4d6d':'#a3e635')+';margin-top:3px">'+(lk?lv+'-darajada ochiladi':'✅ Ochiq (3 ta joy)')+'</div></div>';
-  }).join('');
-
+  document.getElementById('gh-grid').innerHTML=GH_LVLS.map((lv,x)=>{let lk=st.lvl<lv;return '<div class="gh-card '+(lk?'lk':'')+'" onclick="openFarm('+x+')"><div class="gh-dome">'+(lk?'🔒':'🏡')+'</div><b style="font-size:12px">'+(x+1)+'-Issiqxona</b><div style="font-size:10px;color:'+(lk?'#ff4d6d':'#a3e635')+';margin-top:3px">'+(lk?lv+'-darajada':'✅ Ochiq (3 ta joy)')+'</div></div>'}).join('');
   const pd=document.getElementById('plots');pd.innerHTML='';
-  [0,1,2].forEach(idx=>{
-    let i=curFarm*3+idx,p=st.plots[i],ic='🟫',tx='Ekish (+)',cls='b3d',rd=false;
-    if(p.c){let lf=Math.ceil((p.e-now)/1000);ic=FR[p.c].i;if(lf<=0){tx='✨ Terish!';rd=true}else{cls='b3d grw';tx='⏳ '+fmt(lf)}}
-    pd.innerHTML+='<div class="pl" onclick="clkP('+i+')"><div class="'+cls+'">'+ic+'</div><div class="ps" style="'+(rd?'color:#ffd166':'')+'">'+tx+'</div></div>';
-  });
-
-  const ov=document.getElementById('ovens');
-  ov.innerHTML=(st.ovens||[]).map((o,idx)=>{let lf=Math.ceil((o.e-now)/1000);return lf<=0?'<div class="cd" style="border-color:#ffd166"><div><h4>🫙 #'+(idx+1)+' Banka tayyor!</h4><p style="font-size:12px;color:#ffd166">+'+o.r.toLocaleString()+' ⭐</p></div><button class="bt btg" onclick="claimO('+idx+')">Sotish</button></div>':'<div class="cd"><div><h4>🏭 #'+(idx+1)+' Konveyer...</h4><p style="font-size:12px;color:#a3e635">'+fmt(lf)+'</p></div><button class="bt" disabled>Kuting</button></div>'}).join('');
-
+  [0,1,2].forEach(idx=>{let i=curFarm*3+idx,p=st.plots[i],ic='🟫',tx='Ekish (+)',cls='b3d',rd=false;if(p.c){let lf=Math.ceil((p.e-now)/1000);ic=FR[p.c].i;if(lf<=0){tx='✨ Terish!';rd=true}else{cls='b3d grw';tx='⏳ '+fmt(lf)}}pd.innerHTML+='<div class="pl" onclick="clkP('+i+')"><div class="'+cls+'">'+ic+'</div><div class="ps" style="'+(rd?'color:#ffd166':'')+'">'+tx+'</div></div>'});
+  document.getElementById('ovens').innerHTML=(st.ovens||[]).map((o,idx)=>{let lf=Math.ceil((o.e-now)/1000);return lf<=0?'<div class="cd" style="border-color:#ffd166"><div><h4>🫙 #'+(idx+1)+' Banka tayyor!</h4><p style="font-size:12px;color:#ffd166">+'+o.r.toLocaleString()+' ⭐</p></div><button class="bt btg" onclick="claimO('+idx+')">Sotish</button></div>':'<div class="cd"><div><h4>🏭 #'+(idx+1)+' Konveyer...</h4><p style="font-size:12px;color:#a3e635">'+fmt(lf)+'</p></div><button class="bt" disabled>Kuting</button></div>'}).join('');
   if(st.lvl<8){document.getElementById('auc-lock').style.display='block';document.getElementById('auc-open').style.display='none'}
   else{
     document.getElementById('auc-lock').style.display='none';document.getElementById('auc-open').style.display='block';
@@ -113,15 +77,11 @@ function render(){
     document.getElementById('week-badge').innerText='BU HAFTA: '+wf.n.toUpperCase()+' '+wf.i;
     document.getElementById('prize-desc').innerText=st.prizeTxt;
     document.getElementById('chest-grid').innerHTML=CHESTS.map((c,x)=>'<div class="ch-card" onclick="openChest('+x+')"><div style="font-size:26px">'+c.i+'</div><b style="font-size:11px">'+c.n+'</b><div style="font-size:10px;color:#ffd166">'+(c.c/1000)+'k ⭐</div></div>').join('');
-    document.getElementById('col-grid').innerHTML=TIERS.map(t=>{
-      let cnt=st.col[t.id]||0;
-      return '<div class="g-card '+t.cls+'"><div class="g-ico">'+wf.i+'<span class="g-bdg">'+t.b+'</span></div><b style="font-size:10px">'+t.n+' '+wf.n+'</b><div style="font-size:11px;color:#ffd166;margin:2px 0">'+cnt+' / '+t.req+'</div>'+(cnt>0?'<button class="bt btg" style="padding:3px 6px;font-size:9px" onclick="sellGem(\''+t.id+'\')">Sotish ('+(t.sell/1000)+'k)</button>':'<span style="font-size:9px;color:#888">Yo‘q</span>')+'</div>';
-    }).join('');
+    document.getElementById('col-grid').innerHTML=TIERS.map(t=>{let cnt=st.col[t.id]||0;return '<div class="g-card '+t.cls+'"><div class="g-ico">'+wf.i+'<span class="g-bdg">'+t.b+'</span></div><b style="font-size:10px">'+t.n+' '+wf.n+'</b><div style="font-size:11px;color:#ffd166;margin:2px 0">'+cnt+' / '+t.req+'</div>'+(cnt>0?'<button class="bt btg" style="padding:3px 6px;font-size:9px" onclick="sellGem(\''+t.id+'\')">Sotish ('+(t.sell/1000)+'k)</button>':'<span style="font-size:9px;color:#888">Yo‘q</span>')+'</div>'}).join('');
     document.getElementById('extra-auc').style.display=st.aucOn?'block':'none';
     document.getElementById('auc-title').innerText=st.aucTitle;
     document.getElementById('bid').innerText=st.bid.toLocaleString();
   }
-
   document.getElementById('win-coupons').innerHTML=(st.coupons||[]).map(cp=>'<div class="cd" style="border-color:#ffd166"><div><h4>🎟 '+cp.code+'</h4><p style="font-size:10px;color:#a3e635">'+cp.txt+'</p></div><button class="bt btg" onclick="sendR()">Olish</button></div>').join('');
   if(ch)localStorage.setItem('LUMI_PERMANENT',JSON.stringify(st));
 }
